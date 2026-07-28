@@ -48,11 +48,20 @@ if (statsRoot) {
   createRoot(statsRoot).render(<AnimatedStats />);
 }
 
-// 8. Wire project card clicks to open detail modal
+// 8. Wire project card clicks and keyboard activation to open detail modal
 document.querySelectorAll(".project-card[id]").forEach((card) => {
-  card.addEventListener("click", () => {
+  const openDetail = () => {
     window.dispatchEvent(
       new CustomEvent("project-detail-open", { detail: { id: card.id } })
     );
+  };
+
+  card.addEventListener("click", openDetail);
+  card.addEventListener("keydown", (event) => {
+    const keyboardEvent = event as KeyboardEvent;
+    if (keyboardEvent.key === "Enter" || keyboardEvent.key === " ") {
+      event.preventDefault();
+      openDetail();
+    }
   });
 });
