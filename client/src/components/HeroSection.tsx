@@ -1,12 +1,25 @@
-import { useState, useEffect } from "react";
-import CurvedGallery from "./CurvedGallery";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import HeroIntro from "./HeroIntro";
 import HeroPreloader from "./HeroPreloader";
-import { AnimatePresence } from "framer-motion";
+
+const projects = [
+  "AI Knowledge Assistant",
+  "Forest Fire Detection",
+  "Edge AI",
+  "IoT Systems",
+  "Exoplanet Detection",
+];
 
 export default function HeroSection() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [showPreloader, setShowPreloader] = useState(true);
+  const [cursorPosition, setCursorPosition] = useState({ x: 50, y: 32 });
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showScrollCue, setShowScrollCue] = useState(true);
+  const [activeProject, setActiveProject] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,35 +30,154 @@ export default function HeroSection() {
     }
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const nextProgress = Math.min(1, window.scrollY / Math.max(260, window.innerHeight * 0.6));
+      setScrollProgress(nextProgress);
+      setShowScrollCue(window.scrollY < 24);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!prefersFinePointer) {
+      return;
+    }
+
+    const handlePointerMove = (event: MouseEvent) => {
+      const x = (event.clientX / window.innerWidth) * 100;
+      const y = (event.clientY / window.innerHeight) * 100;
+      setCursorPosition({ x, y });
+    };
+
+    window.addEventListener("mousemove", handlePointerMove);
+    return () => window.removeEventListener("mousemove", handlePointerMove);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) {
+      return;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveProject((value) => (value + 1) % projects.length);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [isPaused]);
+
   const handleLoaderComplete = () => {
     setIsLoaded(true);
     sessionStorage.setItem("hero-intro-shown", "true");
   };
 
+  const handleCenterpieceMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: y * -5, y: x * 8 });
+  };
+
+  const handleCenterpieceLeave = () => {
+    setTilt({ x: 0, y: 0 });
+  };
+
+  const handleCarouselChange = (direction: 1 | -1) => {
+    setIsPaused(true);
+    setActiveProject((value) => (value + direction + projects.length) % projects.length);
+  };
+
   return (
-    <div style={{ width: "100%", height: "100%", position: "relative" }}>
+    <div className="hero-shell">
       <AnimatePresence>
-        {showPreloader && !isLoaded && (
-          <HeroPreloader onComplete={handleLoaderComplete} />
-        )}
+        {showPreloader && !isLoaded && <HeroPreloader onComplete={handleLoaderComplete} />}
       </AnimatePresence>
 
-      {/* Hero Text overlay — sits in top portion (z-index 3) */}
+      <div className="hero-backdrop" />
+      <motion.div
+        className="hero-radial"
+        animate={{ opacity: 0.9, scale: 1 }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
+        style={{
+          background: `radial-gradient(circle at ${cursorPosition.x}% ${cursorPosition.y}%, rgba(98, 171, 255, 0.24), transparent 36%)`,
+          opacity: isLoaded ? 1 : 0,
+        }}
+      />
+      <motion.div
+        className="hero-ghost"
+        animate={{
+          y: `${-14 + scrollProgress * 42}%`,
+          opacity: 1 - scrollProgress * 0.8,
+          scale: 1 - scrollProgress * 0.03,
+        }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+      >
+        PORTFOLIO
+      </motion.div>
+
       <HeroIntro isLoaded={isLoaded} />
 
-      {/* 3D Curved Gallery — occupies the lower 55% of the hero */}
-      <div
-        style={{
-          position: "absolute",
-          top: "44%",
-          left: 0,
-          width: "100%",
-          height: "56%",
-          zIndex: 1,
-        }}
+      <motion.div
+        className="hero-centerpiece"
+        initial={{ opacity: 0, y: 30, scale: 0.96 }}
+        animate={isLoaded ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.96 }}
+        transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+        onMouseMove={handleCenterpieceMove}
+        onMouseLeave={handleCenterpieceLeave}
+        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
       >
-        <CurvedGallery />
-      </div>
+        <motion.div
+          className="hero-orbit"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        />
+        <div className="hero-orbit hero-orbit-inner" />
+        <div className="hero-core">
+          <div className="hero-core-glow" />
+          <span>AI</span>
+        </div>
+      </motion.div>
+
+      <motion.div
+        className="hero-carousel"
+        initial={{ opacity: 0, y: 16 }}
+        animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+        transition={{ duration: 0.55, ease: "easeOut", delay: 0.25 }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        <div className="hero-carousel-controls">
+          <button type="button" aria-label="Previous project" onClick={() => handleCarouselChange(-1)}>
+            ←
+          </button>
+          <div className="hero-carousel-label">Featured Project</div>
+          <button type="button" aria-label="Next project" onClick={() => handleCarouselChange(1)}>
+            →
+          </button>
+        </div>
+        <motion.div
+          key={projects[activeProject]}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="hero-carousel-title"
+        >
+          {projects[activeProject]}
+        </motion.div>
+      </motion.div>
+
+      <motion.div
+        className="hero-scroll-cue"
+        initial={{ opacity: 1 }}
+        animate={{ opacity: showScrollCue ? 1 : 0, y: showScrollCue ? [0, 6, 0] : 0 }}
+        transition={{ duration: 0.4, ease: "easeOut", repeat: showScrollCue ? Infinity : 0 }}
+      >
+        <span />
+      </motion.div>
     </div>
   );
 }
