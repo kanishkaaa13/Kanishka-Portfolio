@@ -5,9 +5,14 @@ import MapWidget from "./components/MapWidget";
 import AITimeline from "./components/AITimeline";
 import ProjectDetailModal from "./components/ProjectDetailModal";
 import AnimatedStats from "./components/AnimatedStats";
+import { initSmoothScroll } from "./lib/animations";
 import "./index.css";
 
+// Initialize Lenis smooth scrolling & GSAP ScrollTrigger integration
+initSmoothScroll();
+
 // 1. Mount 3D Curved Gallery & Hero Text Coordinator
+
 const galleryRoot = document.getElementById("hero-gallery-root");
 if (galleryRoot) {
   createRoot(galleryRoot).render(<HeroSection />);
