@@ -613,6 +613,46 @@
     z-index: 3;
   }
 
+  .hero-visual-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 1rem;
+    color: rgba(248, 246, 239, 0.82);
+    font-size: 0.76rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .hero-visual-overlay button {
+    pointer-events: auto;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .hero-visual-overlay > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .hero-fallback {
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 24px 80px rgba(0,0,0,0.34);
+  }
+
   .hero-scroll-cue span {
     display: block;
     width: 0.7rem;

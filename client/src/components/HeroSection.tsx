@@ -4,11 +4,11 @@ import HeroIntro from "./HeroIntro";
 import HeroPreloader from "./HeroPreloader";
 
 const projects = [
-  "AI Knowledge Assistant",
-  "Forest Fire Detection",
-  "Edge AI",
-  "IoT Systems",
-  "Exoplanet Detection",
+  "Neural Intelligence",
+  "Embedded Intelligence",
+  "Spatial Perception",
+  "Data Intelligence",
+  "Autonomous Systems",
 ];
 
 export default function HeroSection() {
