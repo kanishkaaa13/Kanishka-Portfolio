@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
-import { TextureLoader, MeshStandardMaterial, Vector3 } from "three";
+import { TextureLoader, MeshStandardMaterial, Vector3, Mesh } from "three";
 
 const IMAGES = [
   "/assets/gallery/1.jpg",
@@ -10,18 +10,16 @@ const IMAGES = [
 ];
 
 function CylinderLayer({ textures, index, activeIndex }: any) {
-  const ref = useRef<any>();
+  const ref = useRef<Mesh | null>(null);
   // material
   const materialRef = useRef<MeshStandardMaterial | null>(null);
 
   useFrame((state, delta) => {
     if (ref.current) {
-      ref.current.rotation.y += (index === activeIndex ? 0.003 : 0.0015) * delta * 60;
+      // safe rotate
+      (ref.current.rotation as any).y += (index === activeIndex ? 0.003 : 0.0015) * delta * 60;
     }
-    if (materialRef.current) {
-      // subtle time-based shift for shimmer
-      materialRef.current.rotation = (state.clock.elapsedTime % 1000) / 1000;
-    }
+    // avoid assigning unknown props on material; keep for future shader uniforms
   });
 
   return (
@@ -42,7 +40,8 @@ function CylinderLayer({ textures, index, activeIndex }: any) {
 }
 
 function CylinderScene({ images = IMAGES }: any) {
-  const textures = useLoader(TextureLoader, images);
+  const texturesRaw = useLoader(TextureLoader, images);
+  const textures = Array.isArray(texturesRaw) ? texturesRaw : [texturesRaw];
   const [active, setActive] = useState(0);
   const lastSwitch = useRef(performance.now());
 
