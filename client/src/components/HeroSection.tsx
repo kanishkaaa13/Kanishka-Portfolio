@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import HeroIntro from "./HeroIntro";
+import HeroText from "./HeroText";
+import HeroButtons from "./HeroButtons";
+import HeroCylinder from "./HeroCylinder";
+import HeroCursor from "./HeroCursor";
 import HeroPreloader from "./HeroPreloader";
 
 const projects = [
@@ -119,7 +122,14 @@ export default function HeroSection() {
         PORTFOLIO
       </motion.div>
 
-      <HeroIntro isLoaded={isLoaded} />
+      <div className="hero-stage">
+        <HeroCylinder />
+        <div className="hero-front">
+          <HeroText />
+          <HeroButtons />
+        </div>
+        <HeroCursor />
+      </div>
 
       <motion.div
         className="hero-centerpiece"

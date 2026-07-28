@@ -968,3 +968,35 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
+/* NEW: Premium hero layout styles */
+.hero-stage{
+  position:relative;
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.hero-cylinder{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-front{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:22px;justify-content:center;max-width:1100px;padding:32px}
+.hero-content{color:var(--cream);text-align:center;max-width:780px}
+.hero-eyebrow{color:rgba(126,200,227,0.9);letter-spacing:2px;font-weight:700}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,12vw,120px);line-height:0.9;letter-spacing:-0.02em;color:transparent;background:linear-gradient(180deg,#fff,#cfeaff);-webkit-background-clip:text;font-weight:700}
+.hero-bg-word{position:absolute;left:50%;transform:translateX(-50%);top:10%;font-weight:700;color:rgba(255,255,255,0.04);pointer-events:none}
+.hero-sublines{position:relative;height:0}
+.hero-subtitle-rotator{color:rgba(255,255,255,0.9);font-weight:600}
+.rotator-inner{height:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.rotator-item{height:28px;display:flex;align-items:center;justify-content:center}
+.hero-buttons{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px}
+.glass-btn{display:inline-flex;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(8px);color:var(--cream);text-decoration:none;box-shadow:0 6px 30px rgba(0,0,0,0.5);transition:transform .22s,box-shadow .22s}
+.glass-btn .glass-inner{position:relative;z-index:2}
+.glass-btn:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(8,20,40,0.6)}
+.hero-cursor-dot{width:10px;height:10px;background:linear-gradient(90deg,#9be7ff,#bda4ff);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+.hero-cursor-ring{width:44px;height:44px;border-radius:50%;position:fixed;top:0;left:0;border:1px solid rgba(255,255,255,0.16);pointer-events:none;z-index:9998;transition:transform .2s,opacity .24s}
+
+@media (max-width:920px){
+  .hero-name{font-size:clamp(40px,11vw,72px)}
+  .glass-btn{padding:10px 14px}
+}
+

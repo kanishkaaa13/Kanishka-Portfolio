@@ -258,12 +258,16 @@ export default function CurvedGallery() {
 }
 
 function CurvedScreen({ activeIndex, tilt }: { activeIndex: number; tilt: { x: number; y: number } }) {
-  const textures = useTexture(scenes.map((scene) => createTexture(scene.theme)) as HTMLCanvasElement[]);
+  // createTexture returns an HTMLCanvasElement; convert to data URLs for useTexture
+  const canvases = scenes.map((scene) => createTexture(scene.theme));
+  const dataUrls = canvases.map((c) => c.toDataURL && c.toDataURL());
+  const textures = useTexture(dataUrls as string[]);
 
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
 
-  textures.forEach((texture) => {
+  const texArray = Array.isArray(textures) ? textures : [textures];
+  texArray.forEach((texture: any) => {
     texture.wrapS = THREE.ClampToEdgeWrapping;
     texture.wrapT = THREE.ClampToEdgeWrapping;
     texture.minFilter = THREE.LinearFilter;
@@ -289,7 +293,7 @@ function CurvedScreen({ activeIndex, tilt }: { activeIndex: number; tilt: { x: n
       <mesh position={[0, 0, 0]}>
         <cylinderGeometry args={[4.1, 4.1, 2.4, 180, 1, true, Math.PI * 0.8, Math.PI * 0.39]} />
         <meshPhysicalMaterial
-          map={textures[activeIndex]}
+          map={texArray[activeIndex]}
           roughness={0.14}
           metalness={0.38}
           clearcoat={0.95}
