@@ -6,10 +6,16 @@ import AITimeline from "./components/AITimeline";
 import ProjectDetailModal from "./components/ProjectDetailModal";
 import AnimatedStats from "./components/AnimatedStats";
 import { initSmoothScroll } from "./lib/animations";
+import CustomCursor from "./components/CustomCursor";
 import "./index.css";
 
 // Initialize Lenis smooth scrolling & GSAP ScrollTrigger integration
 initSmoothScroll();
+
+const cursorRoot = document.getElementById("custom-cursor-root");
+if (cursorRoot) {
+  createRoot(cursorRoot).render(<CustomCursor />);
+}
 
 // 1. Mount 3D Curved Gallery & Hero Text Coordinator
 

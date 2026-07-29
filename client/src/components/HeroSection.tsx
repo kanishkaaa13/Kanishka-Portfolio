@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import HeroText from "./HeroText";
 import HeroButtons from "./HeroButtons";
 import HeroCylinder from "./HeroCylinder";
-import HeroCursor from "./HeroCursor";
 import HeroPreloader from "./HeroPreloader";
 
 const projects = [
@@ -128,7 +127,6 @@ export default function HeroSection() {
           <HeroText />
           <HeroButtons />
         </div>
-        <HeroCursor />
       </div>
 
       <motion.div

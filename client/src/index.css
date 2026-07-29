@@ -992,9 +992,6 @@ html.lenis, html.lenis body {
 .glass-btn{display:inline-flex;padding:12px 18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03));border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(8px);color:var(--cream);text-decoration:none;box-shadow:0 6px 30px rgba(0,0,0,0.5);transition:transform .22s,box-shadow .22s}
 .glass-btn .glass-inner{position:relative;z-index:2}
 .glass-btn:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(8,20,40,0.6)}
-.hero-cursor-dot{width:10px;height:10px;background:linear-gradient(90deg,#9be7ff,#bda4ff);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
-.hero-cursor-ring{width:44px;height:44px;border-radius:50%;position:fixed;top:0;left:0;border:1px solid rgba(255,255,255,0.16);pointer-events:none;z-index:9998;transition:transform .2s,opacity .24s}
-
 @media (max-width:920px){
   .hero-name{font-size:clamp(40px,11vw,72px)}
   .glass-btn{padding:10px 14px}
