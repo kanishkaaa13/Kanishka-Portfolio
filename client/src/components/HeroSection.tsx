@@ -124,6 +124,7 @@ export default function HeroSection() {
       <div className="hero-stage">
         <HeroCylinder />
         <div className="hero-front">
+          <div className="hero-front-scrim" aria-hidden />
           <HeroText />
           <HeroButtons />
         </div>
@@ -131,9 +132,13 @@ export default function HeroSection() {
 
       <motion.div
         className="hero-centerpiece"
-        initial={{ opacity: 0, y: 30, scale: 0.96 }}
-        animate={isLoaded ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 30, scale: 0.96 }}
-        transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
+        initial={{ opacity: 0, y: 16, scale: 0.94 }}
+        animate={
+          isLoaded && scrollProgress > 0.04
+            ? { opacity: 1, y: 0, scale: 1, pointerEvents: "auto" as const }
+            : { opacity: 0, y: 16, scale: 0.94, pointerEvents: "none" as const }
+        }
+        transition={{ duration: 0.55, ease: "easeOut" }}
         onMouseMove={handleCenterpieceMove}
         onMouseLeave={handleCenterpieceLeave}
         style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}

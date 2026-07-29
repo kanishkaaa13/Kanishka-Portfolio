@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import * as React from "react";
 
-const bgWords = ["ENGINEER", "INTELLIGENCE", "INNOVATION", "SYSTEMS"];
-
 export default function HeroText() {
   return (
     <div className="hero-content" aria-hidden={false}>
@@ -16,20 +14,6 @@ export default function HeroText() {
         >
           KANISHKA
         </motion.h1>
-        <div className="hero-sublines">
-          {bgWords.map((w, i) => (
-            <motion.span
-              key={w}
-              className="hero-bg-word"
-              style={{ fontSize: `${i === 0 ? 6 : 5}vw` }}
-              initial={{ opacity: 0.06, y: 0 }}
-              animate={{ opacity: 0.06 }}
-              transition={{ duration: 1.2, delay: i * 0.08 }}
-            >
-              {w}
-            </motion.span>
-          ))}
-        </div>
       </div>
 
       <motion.div
