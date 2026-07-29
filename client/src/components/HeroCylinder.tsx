@@ -1,12 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { TextureLoader, MeshStandardMaterial, Vector3, Mesh } from "three";
 
 const IMAGES = [
-  "/assets/gallery/1.jpg",
-  "/assets/gallery/2.jpg",
-  "/assets/gallery/3.jpg",
-  "/assets/gallery/4.jpg",
+  "/gallery/ai_assistant.png",
+  "/gallery/dropout_system.png",
+  "/gallery/exoseekers.png",
+  "/gallery/forest_fire.png",
 ];
 
 function CylinderLayer({ textures, index, activeIndex }: any) {
