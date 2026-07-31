@@ -5,7 +5,7 @@ import MapWidget from "./components/MapWidget";
 import AITimeline from "./components/AITimeline";
 import ProjectDetailModal from "./components/ProjectDetailModal";
 import AnimatedStats from "./components/AnimatedStats";
-import { initSmoothScroll, initProficiencyBars } from "./lib/animations";
+import { initSmoothScroll, initProficiencyBars, initEducationCards } from "./lib/animations";
 import CustomCursor from "./components/CustomCursor";
 import "./index.css";
 
@@ -14,6 +14,9 @@ initSmoothScroll();
 
 // Initialize proficiency bar animations
 setTimeout(() => initProficiencyBars(), 100);
+
+// Initialize education card animations
+setTimeout(() => initEducationCards(), 100);
 
 const cursorRoot = document.getElementById("custom-cursor-root");
 if (cursorRoot) {

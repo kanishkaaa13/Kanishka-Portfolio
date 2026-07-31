@@ -61,6 +61,43 @@ export function getLenis(): Lenis | null {
 }
 
 /**
+ * Initializes education card animations with staggered fade + rise on scroll-into-view.
+ * 150ms stagger between cards.
+ */
+export function initEducationCards(): void {
+  if (typeof window === "undefined") return;
+
+  const cards = document.querySelectorAll<HTMLElement>(".edu-card");
+  if (cards.length === 0) return;
+
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: "0px 0px -50px 0px",
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting && !entry.target.classList.contains("animated-in")) {
+        entry.target.classList.add("animated-in");
+
+        gsap.to(entry.target, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "cubic-bezier(0.16, 1, 0.3, 1)",
+          delay: index * 0.15,
+        });
+      }
+    });
+  }, observerOptions);
+
+  cards.forEach((card) => {
+    gsap.set(card, { opacity: 0, y: 20 });
+    observer.observe(card);
+  });
+}
+
+/**
  * Initializes proficiency bar animations that fill on scroll-into-view.
  * Staggered animation with 100ms delays between each bar.
  */
