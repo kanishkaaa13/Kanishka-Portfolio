@@ -134,7 +134,7 @@ export default function HeroSection() {
         className="hero-centerpiece"
         initial={{ opacity: 0, y: 16, scale: 0.94 }}
         animate={
-          isLoaded && scrollProgress > 0.04
+          isLoaded && scrollProgress > 0.08
             ? { opacity: 1, y: 0, scale: 1, pointerEvents: "auto" as const }
             : { opacity: 0, y: 16, scale: 0.94, pointerEvents: "none" as const }
         }

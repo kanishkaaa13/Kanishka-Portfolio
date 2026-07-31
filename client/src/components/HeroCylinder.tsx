@@ -8,7 +8,7 @@ import {
   SRGBColorSpace,
 } from "three";
 
-const CYLINDER_OPACITY = 0.08;
+const CYLINDER_OPACITY = 0.07;
 
 function createCircuitTexture() {
   const size = 512;
@@ -24,7 +24,7 @@ function createCircuitTexture() {
   ctx.fillRect(0, 0, size, size);
 
   const gridStep = 32;
-  ctx.strokeStyle = "rgba(88, 156, 220, 0.14)";
+  ctx.strokeStyle = "rgba(88, 156, 220, 0.12)";
   ctx.lineWidth = 1;
   for (let i = 0; i <= size; i += gridStep) {
     ctx.beginPath();
@@ -37,7 +37,7 @@ function createCircuitTexture() {
     ctx.stroke();
   }
 
-  ctx.strokeStyle = "rgba(110, 175, 240, 0.22)";
+  ctx.strokeStyle = "rgba(110, 175, 240, 0.18)";
   ctx.lineWidth = 1.5;
   for (let y = gridStep; y < size; y += gridStep * 2) {
     ctx.beginPath();
@@ -49,7 +49,7 @@ function createCircuitTexture() {
     ctx.stroke();
   }
 
-  ctx.fillStyle = "rgba(130, 190, 255, 0.28)";
+  ctx.fillStyle = "rgba(130, 190, 255, 0.22)";
   for (let x = gridStep; x < size; x += gridStep * 2) {
     for (let y = gridStep; y < size; y += gridStep * 2) {
       ctx.beginPath();

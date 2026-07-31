@@ -494,10 +494,10 @@
 
   .hero-centerpiece {
     position: absolute;
-    top: clamp(5.5rem, 11vh, 8rem);
-    right: clamp(0.75rem, 2.5vw, 3rem);
+    top: clamp(4.5rem, 8vh, 6.5rem);
+    right: clamp(1rem, 3.5vw, 4rem);
     bottom: auto;
-    width: clamp(120px, 13vw, 170px);
+    width: clamp(75px, 8vw, 105px);
     aspect-ratio: 1;
     z-index: 4;
     display: grid;
@@ -972,14 +972,14 @@ html.lenis, html.lenis body {
   position:absolute;
   inset:0;
   background:
-    radial-gradient(ellipse 72% 68% at 50% 46%, rgba(3,5,8,0.15) 0%, rgba(3,5,8,0.72) 58%, rgba(3,5,8,0.94) 100%);
+    radial-gradient(ellipse 80% 75% at 50% 46%, rgba(3,5,8,0.25) 0%, rgba(3,5,8,0.82) 58%, rgba(3,5,8,0.96) 100%);
   pointer-events:none;
 }
 .hero-front{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:22px;justify-content:center;max-width:1100px;padding:32px}
 .hero-front-scrim{
   position:absolute;
-  inset:-18% -28%;
-  background:radial-gradient(ellipse 68% 74% at 50% 44%, rgba(2,4,7,0.94) 0%, rgba(2,4,7,0.72) 42%, rgba(2,4,7,0.18) 68%, transparent 82%);
+  inset:-30% -35%;
+  background:radial-gradient(ellipse 76% 76% at 50% 48%, rgba(2,4,7,0.96) 0%, rgba(2,4,7,0.84) 45%, rgba(2,4,7,0.35) 75%, transparent 100%);
   pointer-events:none;
   z-index:-1;
 }

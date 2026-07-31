@@ -109,7 +109,7 @@ function usePreparedTextures(urls: string[]) {
       t.magFilter = THREE.LinearFilter;
       t.generateMipmaps = false;
       // correct encoding for colors
-      if (t.encoding === undefined) t.encoding = THREE.sRGBEncoding;
+      if (t.colorSpace === undefined) t.colorSpace = THREE.SRGBColorSpace;
     });
   }, [textures]);
 
@@ -165,7 +165,7 @@ export default function HeroBanner3D({ width = 9.0, height = 2.4, radius = 5.0 }
               uniforms={{
                 uTexture: { value: textures ? (Array.isArray(textures) ? textures[active] : textures) : null },
                 uTime: { value: time },
-                uImageAspect: { value: textures && textures[active] ? textures[active].image.width / Math.max(1, textures[active].image.height) : 1.78 },
+                uImageAspect: { value: textures && (textures as any)[active]?.image ? (textures as any)[active].image.width / Math.max(1, (textures as any)[active].image.height) : 1.78 },
                 uMeshAspect: { value: meshAspect },
                 uTint: { value: new THREE.Color(1.0, 1.0, 1.0) },
               }}
