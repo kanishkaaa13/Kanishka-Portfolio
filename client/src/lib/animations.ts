@@ -59,3 +59,43 @@ export function initSmoothScroll(): Lenis | null {
 export function getLenis(): Lenis | null {
   return lenisInstance;
 }
+
+/**
+ * Initializes proficiency bar animations that fill on scroll-into-view.
+ * Staggered animation with 100ms delays between each bar.
+ */
+export function initProficiencyBars(): void {
+  if (typeof window === "undefined") return;
+
+  const bars = document.querySelectorAll<HTMLElement>(".sh-bar-fill");
+  if (bars.length === 0) return;
+
+  const observerOptions = {
+    threshold: 0.2,
+    rootMargin: "0px 0px -100px 0px",
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && !entry.target.classList.contains("animated")) {
+        entry.target.classList.add("animated");
+        
+        // Get the width value from data attribute
+        const width = (entry.target as HTMLElement).parentElement?.querySelector(
+          ".sh-label span:last-child"
+        )?.textContent || "100";
+        const percentage = parseInt(width) || 100;
+        
+        // Trigger the animation
+        gsap.to(entry.target, {
+          width: `${percentage}%`,
+          duration: 1.5,
+          ease: "power3.out",
+          delay: Array.from(bars).indexOf(entry.target as HTMLElement) * 0.1,
+        });
+      }
+    });
+  }, observerOptions);
+
+  bars.forEach((bar) => observer.observe(bar));
+}

@@ -124,13 +124,20 @@ function OrbitRing({
   skillSize?: number;
 }) {
   const ringRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
 
   // Pause orbit on hover
   useEffect(() => {
     const el = ringRef.current;
     if (!el) return;
-    const pause = () => { el.style.animationPlayState = "paused"; };
-    const resume = () => { el.style.animationPlayState = "running"; };
+    const pause = () => { 
+      el.style.animationPlayState = "paused";
+      setIsHovered(true);
+    };
+    const resume = () => { 
+      el.style.animationPlayState = "running";
+      setIsHovered(false);
+    };
     el.addEventListener("mouseenter", pause);
     el.addEventListener("mouseleave", resume);
     return () => {

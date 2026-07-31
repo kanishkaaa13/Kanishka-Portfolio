@@ -17,9 +17,15 @@ const STATS: StatItem[] = [
 
 function useCountUp(target: number, duration: number, start: boolean): number {
   const [count, setCount] = useState(0);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
     if (!start) return;
+    
+    // Only animate once
+    if (hasAnimated.current) return;
+    hasAnimated.current = true;
+    
     let startTime: number | null = null;
     let raf: number;
 

@@ -1,5 +1,9 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface TimelineNode {
   year?: string;
@@ -20,13 +24,46 @@ const NODES: TimelineNode[] = [
 
 export default function AITimeline() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const desktopTrackRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.3 });
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+
+  // GSAP ScrollTrigger setup for desktop scrubbed animation
+  useEffect(() => {
+    if (isMobile || !desktopTrackRef.current) return;
+
+    const nodes = desktopTrackRef.current.querySelectorAll(".ai-timeline-node");
+    if (nodes.length === 0) return;
+
+    // Scrub timeline on desktop: dots move left to right as user scrolls through this section
+    gsap.to(nodes, {
+      scrollTrigger: {
+        trigger: desktopTrackRef.current,
+        start: "top center",
+        end: "bottom center",
+        scrub: 1, // smooth scrubbing
+        markers: false,
+      },
+      x: () => {
+        const container = desktopTrackRef.current;
+        if (!container) return 0;
+        const width = container.offsetWidth;
+        return width * 0.7; // scrub nodes across ~70% of container width
+      },
+      stagger: 0.05,
+      ease: "none",
+    });
+
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    };
+  }, [isMobile]);
 
   return (
     <div ref={containerRef} style={{ width: "100%", overflow: "hidden" }}>
       {/* Desktop — horizontal */}
       <div className="ai-timeline-desktop">
-        <div className="ai-timeline-track">
+        <div className="ai-timeline-track" ref={desktopTrackRef}>
           {/* SVG connecting line */}
           <svg
             className="ai-timeline-line"

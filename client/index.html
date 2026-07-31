@@ -357,6 +357,70 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
   .ai-timeline-mobile{display:block;}
   .about-stats{grid-template-columns:repeat(2,1fr);}
 }
+
+/* About section background text layer */
+.about-bg-text {
+  position: absolute;
+  left: 50%;
+  top: 15%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(180px, 35vw, 400px);
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.04);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+  line-height: 0.9;
+}
+
+/* Proficiency bar fill animations on scroll */
+.sh-bar-fill {
+  width: 0% !important;
+}
+
+.sh-item:nth-child(1) .sh-bar-fill {
+  animation: fillBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0s;
+}
+
+.sh-item:nth-child(2) .sh-bar-fill {
+  animation: fillBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.1s;
+}
+
+.sh-item:nth-child(3) .sh-bar-fill {
+  animation: fillBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+}
+
+.sh-item:nth-child(4) .sh-bar-fill {
+  animation: fillBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.3s;
+}
+
+@keyframes fillBar {
+  from {
+    width: 0% !important;
+  }
+  to {
+    width: var(--width, 100%) !important;
+  }
+}
+
+/* Timeline animations */
+.ai-timeline-node {
+  opacity: 1;
+}
+
+.ai-timeline-v-node {
+  opacity: 1;
+}
+
+/* Mobile timeline - remove GSAP scrub effects on small screens */
+@media (max-width: 1024px) {
+  .ai-timeline-node {
+    animation: none !important;
+    transform: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -420,6 +484,8 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 
 <!-- ABOUT (Second Page) — NOW INCLUDES YOUR PHOTO -->
 <section id="about">
+  <!-- Background text layer -->
+  <div class="about-bg-text">INTELLIGENCE</div>
   <div class="section-eyebrow reveal">About Me</div>
   <h2 class="section-heading reveal reveal-delay-1">Crafting <em>solutions</em><br>at the intersection</h2>
   <div class="about-grid">
