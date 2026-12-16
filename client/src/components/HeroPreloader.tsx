@@ -1,53 +1,25 @@
 import { useEffect, useState } from "react";
-import { useProgress } from "@react-three/drei";
 import { motion } from "framer-motion";
 
 export default function HeroPreloader({ onComplete }: { onComplete: () => void }) {
-  const { progress } = useProgress();
   const [displayPercent, setDisplayPercent] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setIsMobile(window.innerWidth < 480);
+    // This hero does not load external assets through drei's useProgress tracker.
+    // Driving the intro from that tracker can leave it at 0% forever.
+    const duration = 1200;
+    const stepTime = 12;
+    const steps = duration / stepTime;
+    let currentStep = 0;
+
+    const timer = window.setInterval(() => {
+      currentStep += 1;
+      setDisplayPercent(Math.min(Math.floor((currentStep / steps) * 100), 100));
+      if (currentStep >= steps) window.clearInterval(timer);
+    }, stepTime);
+
+    return () => window.clearInterval(timer);
   }, []);
-
-  // Smoothly interpolate the progress
-  useEffect(() => {
-    // If on mobile or assets are cached (progress is 100 on start), run a simulated timer
-    if (isMobile || progress === 100) {
-      const duration = 1000; // 1 second loading time
-      const stepTime = 10;
-      const steps = duration / stepTime;
-      let currentStep = 0;
-
-      const timer = setInterval(() => {
-        currentStep++;
-        const targetPercent = Math.min(Math.floor((currentStep / steps) * 100), 100);
-        setDisplayPercent((prev) => Math.max(prev, targetPercent));
-
-        if (currentStep >= steps) {
-          clearInterval(timer);
-        }
-      }, stepTime);
-
-      return () => clearInterval(timer);
-    } else {
-      // Desktop & not fully cached: update display percentage based on real loader progress
-      const target = Math.floor(progress) || 0;
-      if (target > displayPercent) {
-        const interval = setInterval(() => {
-          setDisplayPercent((prev) => {
-            if (prev >= target) {
-              clearInterval(interval);
-              return target;
-            }
-            return prev + 1;
-          });
-        }, 5);
-        return () => clearInterval(interval);
-      }
-    }
-  }, [progress, isMobile, displayPercent]);
 
   // Trigger completion hook once progress reaches 100%
   useEffect(() => {

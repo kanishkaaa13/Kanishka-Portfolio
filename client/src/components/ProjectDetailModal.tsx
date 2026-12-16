@@ -15,6 +15,16 @@ interface ProjectDetail {
 
 const PROJECT_DATA: ProjectDetail[] = [
   {
+    id: "project-medibot",
+    title: "MediBot",
+    subtitle: "Hospital Delivery Robot | Simulation Stage",
+    problem: "A hospital delivery robot project developed as a major project in the I2IT Electronics & Telecommunication program.",
+    approach: "LiDAR-free navigation using a camera, IMU, and encoders; AprilTag/ArUco localization; A* path planning with obstacle replanning; and face plus OTP/RFID verified handover.",
+    architecture: "Raspberry Pi 4 + Pi Camera 3 → visual localization and navigation; ESP32 interfaces with robot hardware. The current working implementation is a Webots 3D simulation with a Flask dashboard.",
+    stack: ["Raspberry Pi 4", "Pi Camera 3", "ESP32", "Webots", "Flask", "AprilTag / ArUco", "A*"],
+    metrics: "Simulation stage. Hardware build is planned for next semester.",
+  },
+  {
     id: "project-exoseekers",
     title: "ExoSeekers",
     subtitle: "AI-Powered Exoplanet Transit Detection Pipeline",

@@ -2,16 +2,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import HeroText from "./HeroText";
 import HeroButtons from "./HeroButtons";
-import HeroCylinder from "./HeroCylinder";
 import HeroPreloader from "./HeroPreloader";
-
-const projects = [
-  "Neural Intelligence",
-  "Embedded Intelligence",
-  "Spatial Perception",
-  "Data Intelligence",
-  "Autonomous Systems",
-];
+import HeroParticleField from "./HeroParticleField";
+import facts from "@/data/facts";
 
 export default function HeroSection() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -66,7 +59,7 @@ export default function HeroSection() {
     }
 
     const interval = window.setInterval(() => {
-      setActiveProject((value) => (value + 1) % projects.length);
+      setActiveProject((value) => (value + 1) % facts.projects.length);
     }, 4000);
 
     return () => window.clearInterval(interval);
@@ -90,7 +83,12 @@ export default function HeroSection() {
 
   const handleCarouselChange = (direction: 1 | -1) => {
     setIsPaused(true);
-    setActiveProject((value) => (value + direction + projects.length) % projects.length);
+    setActiveProject((value) => (value + direction + facts.projects.length) % facts.projects.length);
+  };
+
+  const featuredProject = facts.projects[activeProject];
+  const openFeaturedProject = () => {
+    window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: featuredProject.id } }));
   };
 
   return (
@@ -100,6 +98,7 @@ export default function HeroSection() {
       </AnimatePresence>
 
       <div className="hero-backdrop" />
+      <HeroParticleField />
       <motion.div
         className="hero-radial"
         animate={{ opacity: 0.9, scale: 1 }}
@@ -122,7 +121,6 @@ export default function HeroSection() {
       </motion.div>
 
       <div className="hero-stage">
-        <HeroCylinder />
         <div className="hero-front">
           <div className="hero-front-scrim" aria-hidden />
           <HeroText />
@@ -173,13 +171,23 @@ export default function HeroSection() {
           </button>
         </div>
         <motion.div
-          key={projects[activeProject]}
+          key={featuredProject.id}
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
           className="hero-carousel-title"
         >
-          {projects[activeProject]}
+          <div className="featured-project-copy">
+            {featuredProject.status && <span className="featured-project-status">{featuredProject.status}</span>}
+            <strong>{featuredProject.name}</strong>
+            <span className="featured-project-description">{featuredProject.description}</span>
+            <div className="featured-project-tags">
+              {featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+          </div>
+          <button type="button" className="featured-project-link" onClick={openFeaturedProject}>
+            View Project Case Study <span aria-hidden="true">→</span>
+          </button>
         </motion.div>
       </motion.div>
 

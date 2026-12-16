@@ -1,12 +1,13 @@
 import * as React from "react";
 import { motion } from "framer-motion";
+import facts from "@/data/facts";
 
-function GlassButton({ children, href, onClick, title }: any) {
+function GlassButton({ children, href, onClick, title, primary = false }: any) {
   return (
     <motion.a
       href={href}
       onClick={onClick}
-      className="glass-btn"
+      className={`glass-btn${primary ? " glass-btn-primary" : ""}`}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 350, damping: 22 }}
@@ -20,10 +21,10 @@ function GlassButton({ children, href, onClick, title }: any) {
 export default function HeroButtons() {
   return (
     <div className="hero-buttons">
-      <GlassButton href="#portfolio" title="Explore Projects">Explore Projects</GlassButton>
-      <GlassButton href="/assets/Kanishka_Resume.pdf" title="Resume">Resume</GlassButton>
-      <GlassButton href="https://github.com/kanishkaaa13" title="GitHub" target="_blank">GitHub</GlassButton>
-      <GlassButton href="https://linkedin.com/in/kanishka-arde" title="LinkedIn" target="_blank">LinkedIn</GlassButton>
+      <GlassButton href="#portfolio" title="Explore Projects" primary>Explore Projects <span aria-hidden="true">→</span></GlassButton>
+      <GlassButton href="#resume" title="View Resume">View Resume <span aria-hidden="true">↗</span></GlassButton>
+      <GlassButton href={facts.person.links.github} title="GitHub">GitHub</GlassButton>
+      <GlassButton href={facts.person.links.linkedin} title="LinkedIn">LinkedIn</GlassButton>
     </div>
   );
 }
