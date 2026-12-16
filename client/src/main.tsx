@@ -1,10 +1,14 @@
 import { createRoot } from "react-dom/client";
 import HeroSection from "./components/HeroSection";
 import SkillsCloud from "./components/SkillsCloud";
-import MapWidget from "./components/MapWidget";
 import AITimeline from "./components/AITimeline";
-import ProjectDetailModal from "./components/ProjectDetailModal";
+import ProjectsSection from "./components/ProjectsSection";
 import AnimatedStats from "./components/AnimatedStats";
+import EducationSection from "./components/EducationSection";
+import ResumeSection from "./components/ResumeSection";
+import CertificationsSection from "./components/CertificationsSection";
+import ContactSection from "./components/ContactSection";
+import FooterSection from "./components/FooterSection";
 import { initSmoothScroll } from "./lib/animations";
 import "./index.css";
 
@@ -24,22 +28,16 @@ if (skillsRoot) {
   createRoot(skillsRoot).render(<SkillsCloud />);
 }
 
-// 4. Mount Map Widget
-const mapRoot = document.getElementById("map-widget-root");
-if (mapRoot) {
-  createRoot(mapRoot).render(<MapWidget />);
-}
-
-// 5. Mount AI Journey Timeline
+// 4. Mount AI Journey Timeline
 const timelineRoot = document.getElementById("ai-timeline-root");
 if (timelineRoot) {
   createRoot(timelineRoot).render(<AITimeline />);
 }
 
-// 6. Mount Project Detail Modal
-const detailRoot = document.getElementById("project-detail-root");
-if (detailRoot) {
-  createRoot(detailRoot).render(<ProjectDetailModal />);
+// 6. Mount the data-driven project grid and case study modal
+const projectsRoot = document.getElementById("projects-app-root");
+if (projectsRoot) {
+  createRoot(projectsRoot).render(<ProjectsSection />);
 }
 
 // 7. Mount Animated Stats
@@ -47,6 +45,18 @@ const statsRoot = document.getElementById("animated-stats-root");
 if (statsRoot) {
   createRoot(statsRoot).render(<AnimatedStats />);
 }
+
+const sections: [string, React.ComponentType][] = [
+  ["education-app-root", EducationSection],
+  ["resume-app-root", ResumeSection],
+  ["certifications-app-root", CertificationsSection],
+  ["contact-app-root", ContactSection],
+  ["footer-app-root", FooterSection],
+];
+sections.forEach(([id, Component]) => {
+  const root = document.getElementById(id);
+  if (root) createRoot(root).render(<Component />);
+});
 
 // 8. Wire project card clicks and keyboard activation to open detail modal
 document.querySelectorAll(".project-card[id]").forEach((card) => {

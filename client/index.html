@@ -507,119 +507,9 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 
 <!-- PORTFOLIO — WITH TECH STACK -->
 <section id="portfolio">
-  <div class="portfolio-eyebrow reveal">Portfolio</div>
-  <h2 class="section-heading reveal reveal-delay-1" style="color:#fff;">Selected <em style="color:rgba(255,255,255,.6);">Projects</em></h2>
-  <div class="projects-grid">
-
-    <!-- PROJECT 1 -->
-    <div class="project-card reveal" id="project-exoseekers" data-research="true" role="button" tabindex="0">
-      <div class="project-num">01 ——</div>
-      <div class="project-title">ExoSeekers</div>
-      <div class="project-desc">AI-powered exoplanet transit detection pipeline developed for the ISRO Bharatiya Antariksh Hackathon 2026. Processes NASA TESS light curve data through a 4-stage pipeline (astrophysical filters → BLS/TLS detection → physics-based parameter estimation → 1D CNN + XGBoost classifier) to surface prime candidate targets.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">React 18</span>
-        <span class="stack-tag blue">TypeScript</span>
-        <span class="stack-tag green">Flask</span>
-        <span class="stack-tag purple">1D CNN</span>
-        <span class="stack-tag teal">XGBoost</span>
-        <span class="stack-tag gold">Recharts</span>
-      </div>
-      <div class="research-abstract">
-        <p>Processing NASA TESS light curve data through a 4-stage ML pipeline to identify prime exoplanet transit candidates across 63+ targets.</p>
-      </div>
-    </div>
-
-    <!-- PROJECT 2 -->
-    <div class="project-card reveal reveal-delay-1" id="project-dropout-system" role="button" tabindex="0">
-      <div class="project-num">02 ——</div>
-      <div class="project-title-row">
-        <div class="project-title">Dropout Prediction System</div>
-        <a href="https://github.com/kanishkaaa13/Dropout-System-" target="_blank" class="project-github-link" title="View on GitHub">
-          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <div class="project-desc">AI-powered early warning system identifying at-risk JEE prep students using ensemble ML models. Composite 0-100 risk scoring engine across 17 behavioral/academic features with SHAP-based explainable AI. Full-stack architecture with FastAPI backend, React frontend, PostgreSQL, JWT auth, and role-based access control. Automated PDF/Excel reports and scheduled reassessment via APScheduler.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">Python</span>
-        <span class="stack-tag blue">FastAPI</span>
-        <span class="stack-tag green">React</span>
-        <span class="stack-tag purple">XGBoost</span>
-        <span class="stack-tag teal">Docker</span>
-      </div>
-    </div>
-
-    <!-- PROJECT 3 -->
-    <div class="project-card reveal reveal-delay-2" id="project-ai-assistant" role="button" tabindex="0">
-      <div class="project-num">03 ——</div>
-      <div class="project-title">AI Knowledge Assistant</div>
-      <div class="project-desc">RAG-based knowledge assistant providing context-aware document QA and semantic search capability. Implements an efficient backend utilizing ChromaDB vector store, local Ollama models, FastAPI, PostgreSQL, and a responsive Next.js user interface.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">Next.js</span>
-        <span class="stack-tag blue">FastAPI</span>
-        <span class="stack-tag green">ChromaDB</span>
-        <span class="stack-tag purple">Ollama</span>
-        <span class="stack-tag teal">PostgreSQL</span>
-        <span class="stack-tag gold">Python</span>
-      </div>
-    </div>
-
-    <!-- PROJECT 4 -->
-    <div class="project-card reveal reveal-delay-3">
-      <div class="project-num">04 ——</div>
-      <div class="project-title">Heat Doctor / Urban Heat Digital Twin</div>
-      <div class="project-desc">Urban heat digital twin platform developed for the ISRO Bharatiya Antariksh Hackathon 2026. Integrates satellite thermal maps and meteorological sensor arrays into a sleek dark navy glassmorphic visualization interface utilizing Framer Motion and Recharts.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">React</span>
-        <span class="stack-tag blue">TypeScript</span>
-        <span class="stack-tag green">Tailwind CSS</span>
-        <span class="stack-tag purple">Framer Motion</span>
-        <span class="stack-tag teal">Recharts</span>
-        <span class="stack-tag gold">shadcn/ui</span>
-      </div>
-    </div>
-
-    <!-- PROJECT 5 -->
-    <div class="project-card reveal reveal-delay-4">
-      <div class="project-num">05 ——</div>
-      <div class="project-title-row">
-        <div class="project-title">Crop Survey</div>
-        <a href="https://github.com/kanishkaaa13/Crop-survey" target="_blank" class="project-github-link" title="View on GitHub">
-          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-        </a>
-      </div>
-      <div class="project-desc">A spatial analysis and crop health assessment system utilizing satellite imagery and IoT soil parameters to classify crop yield prospects. Implements a classification pipeline for digital mapping of crop stress with an interactive GIS web interface.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">Python</span>
-        <span class="stack-tag blue">TensorFlow</span>
-        <span class="stack-tag green">Leaflet.js</span>
-        <span class="stack-tag purple">PostgreSQL</span>
-        <span class="stack-tag teal">Django</span>
-        <span class="stack-tag gold">Rasterio</span>
-      </div>
-    </div>
-
-    <!-- PROJECT 6 -->
-    <div class="project-card reveal reveal-delay-1" id="project-forest-fire" role="button" tabindex="0">
-      <div class="project-num">06 ——</div>
-      <div class="project-title">Forest Fire Detection</div>
-      <div class="project-desc">Early forest fire monitoring system integrating remote multi-sensory IoT nodes (telemetry for temperature, humidity, and CO2 sent over LoRaWAN) with an aerial drone image processing pipeline utilizing YOLOv8 object detection model inference.</div>
-      <div class="project-techstack-label">Tech Stack</div>
-      <div class="project-stack">
-        <span class="stack-tag hl">PyTorch</span>
-        <span class="stack-tag blue">YOLOv8</span>
-        <span class="stack-tag green">LoRaWAN</span>
-        <span class="stack-tag purple">ESP32</span>
-        <span class="stack-tag teal">FastAPI</span>
-        <span class="stack-tag gold">React</span>
-      </div>
-    </div>
-
-  </div>
+  <div class="portfolio-eyebrow reveal">— Portfolio</div>
+  <h2 class="section-heading reveal reveal-delay-1">Selected <em>Projects</em></h2>
+  <div id="projects-app-root"></div>
 </section>
 
 <!-- RESUME -->
@@ -1027,7 +917,6 @@ if (contactForm) {
   if(mq.matches && underline) underline.style.transition = 'none';
 })();
 </script>
-<div id="project-detail-root"></div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
