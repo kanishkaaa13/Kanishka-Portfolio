@@ -2,8 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Download, Github, Linkedin, MapPin, Mail, Code2 } from "lucide-react";
 import facts from "@/data/facts";
 
-const visibleProjects = facts.projects.filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
-const experienceEntries = facts.experience.filter(Boolean);
+type PortfolioProject = { id: string; title: string; summary: string; status: string; stack: readonly string[] };
+type ExperienceEntry = { role: string; organization?: string; summary?: string };
+const visibleProjects = (facts.projects as readonly PortfolioProject[]).filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
+const experienceEntries = (facts.experience as readonly unknown[]).filter((entry): entry is ExperienceEntry => Boolean(entry && typeof entry === "object" && "role" in entry));
 const tabs = [...(experienceEntries.length ? ["Experience"] : []), "Projects", "Hackathons", "Skills"];
 
 function isTodo(value: unknown): boolean { return value === "TODO_CONFIRM" || value == null || value === ""; }
@@ -37,7 +39,7 @@ export default function ResumeSection() {
           {tab === "Skills" && <div className="resume-skills">{skills.map((skill) => <span key={skill}><Code2 size={13}/>{skill}</span>)}</div>}
         </div>
         <div className="resume-download-row"><button className="resume-download" type="button" disabled={!resumeExists} title={resumeExists ? "Download resume PDF" : "Add client/public/resume.pdf to enable this download"} onClick={() => { window.location.href = "/resume.pdf"; }}><Download size={16}/>Download Resume (PDF)</button></div>
-        {resumeExists && <div className="resume-viewer-wrap"><h3>Resume preview</h3><iframe className="resume-viewer" src="/resume.pdf#view=FitH" title="Resume PDF viewer"/>}</div>}
+        {resumeExists && <div className="resume-viewer-wrap"><h3>Resume preview</h3><iframe className="resume-viewer" src="/resume.pdf#view=FitH" title="Resume PDF viewer"/></div>}
       </div>
     </div>
   </section>;

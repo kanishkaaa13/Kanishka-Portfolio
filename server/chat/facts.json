@@ -1,0 +1,26 @@
+{
+  "name": "Kanishka Arde",
+  "email": "kanishkaarde99@gmail.com",
+  "location": "Pune, Maharashtra, India",
+  "links": {
+    "github": "https://github.com/kanishkaaa13",
+    "linkedin": "https://linkedin.com/in/kanishka-arde-345b9b287",
+    "leetcode": "https://leetcode.com/u/Kanishkaaa_13/"
+  },
+  "education": [
+    "Final-year B.E. Electronics & Telecommunication Engineering student at I2IT, Pune, graduating in 2027 with CGPA 9.31."
+  ],
+  "hackathons": [
+    "Participant in ISRO Bharatiya Antariksh Hackathon 2026.",
+    "Participant in Smart India Hackathon.",
+    "Participant in Tata Technologies InnoVent."
+  ],
+  "projects": [
+    "MediBot is a hospital delivery robot in simulation stage. It uses camera, IMU and wheel encoders, AprilTag/ArUco localization, A* path planning, obstacle replanning, and verified handover. It is being simulated in Webots; a hardware build is planned for next semester. Stack: Python, Webots, OpenCV, Flask, Raspberry Pi 4, ESP32.",
+    "ExoSeekers is an AI pipeline for exoplanet transit detection built for ISRO Bharatiya Antariksh Hackathon 2026 (PS7). It processes TESS light curves with astrophysical filters, BLS/TLS detection, physics-based parameter estimation, and a 1D CNN + XGBoost ensemble. It surfaced 63 prime targets from a single TESS sector.",
+    "AI Knowledge Assistant is a completed v2 RAG assistant for document Q&A and semantic search, using a LangGraph ReAct agent, hybrid BM25 + vector retrieval with RRF fusion, cross-encoder reranking, and local LLMs through Ollama. Stack: FastAPI, LangChain, LangGraph, ChromaDB, Ollama, Next.js.",
+    "KrushiRakshak AI is an in-development crop disease and pest early-warning platform for Smart India Hackathon PS 26131. It combines leaf images, weather, crop stage and hotspot mapping for Maharashtra farmers. Stack: Python, FastAPI, PostgreSQL, React.",
+    "Vision-Based UGV Navigation is an in-development Smart India Hackathon PS 26126 (BEL) project for low-cost GPS-denied outdoor navigation on Raspberry Pi 4, using OpenCV ground segmentation, ORB visual odometry and A* planning."
+  ],
+  "skills": ["Python", "Webots", "OpenCV", "Flask", "FastAPI", "React", "TypeScript", "Next.js", "Tailwind", "PyTorch", "XGBoost", "1D CNN", "LangChain", "LangGraph", "ChromaDB", "Ollama", "PostgreSQL", "Raspberry Pi 4", "ESP32", "A*", "AprilTag"]
+}

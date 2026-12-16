@@ -403,7 +403,7 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
     <source src="/assets/earth-rotation.mp4" type="video/mp4">
   </video>
   <div class="hero-overlay"></div>
-  
+
   <!-- Background Display Typography sitting behind Canvas -->
   <div id="hero-bg-text" class="hero-bg-text-layer">PORTFOLIO</div>
 
@@ -464,13 +464,13 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
         <span class="cb-dot"></span>
         Currently building: MediBot (hardware phase next semester)
       </div>
-      <div class="currently-building learning-chip"><span class="cb-dot"></span>Currently learning: TODO_CONFIRM</div>
+
     </div>
 
     <!-- SKILLS COLUMN -->
     <div class="reveal-scale reveal-delay-2">
       <div id="skills-cloud-root"></div>
-      
+
     </div>
   </div>
   <div id="animated-stats-root"></div>
@@ -484,26 +484,7 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
-  <div class="section-eyebrow reveal">Education</div>
-  <h2 class="section-heading reveal reveal-delay-1">Academic <em>Journey</em></h2>
-  <div class="edu-grid">
-    <div class="edu-card reveal">
-      <div class="edu-year">2020 — 2024</div>
-      <div class="edu-degree">B.E. in Electronics & Telecommunication</div>
-      <div class="edu-school">Engineering College, Pune</div>
-      <div class="edu-details">Specialization in embedded systems, VLSI design, digital communication and signal processing. Final year project on IoT-based smart systems.</div>
-      <span class="edu-tag">CGPA: 8.5+</span>
-    </div>
-    <div class="edu-card reveal reveal-delay-1">
-      <div class="edu-year">2018 — 2020</div>
-      <div class="edu-degree">HSC — Science (PCM)</div>
-      <div class="edu-school">Junior College, Maharashtra</div>
-      <div class="edu-details">Completed higher secondary education with focus on Physics, Chemistry and Mathematics. Strong foundation in analytical thinking and problem-solving.</div>
-      <span class="edu-tag">Distinction</span>
-    </div>
-  </div>
-</section>
+<div id="education-app-root"></div>
 
 <!-- PORTFOLIO — WITH TECH STACK -->
 <section id="portfolio">
@@ -511,269 +492,21 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
   <h2 class="section-heading reveal reveal-delay-1">Selected <em>Projects</em></h2>
   <div id="projects-app-root"></div>
 </section>
+<div id="live-profile-stats-root"></div>
 
 <!-- RESUME -->
-<section id="resume">
-  <div class="section-eyebrow reveal">Resume</div>
-  <h2 class="section-heading reveal reveal-delay-1">Experience &amp; <em>Skills</em></h2>
-  <div class="resume-grid">
-    <div class="resume-sidebar">
-      <div class="resume-section-title">Contact</div>
-      <div class="contact-item">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        kanishka.arde@gmail.com
-      </div>
-      <div class="contact-item">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-        +91 XXXXX XXXXX
-      </div>
-      <div class="contact-item">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        Pune, Maharashtra, India
-      </div>
-      <div style="margin-top:32px;">
-        <div class="resume-section-title">Languages</div>
-        <div class="lang-item"><span>English</span><div class="lang-dots"><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot"></div></div></div>
-        <div class="lang-item"><span>Marathi</span><div class="lang-dots"><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div></div></div>
-        <div class="lang-item"><span>Hindi</span><div class="lang-dots"><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot filled"></div><div class="lang-dot"></div></div></div>
-      </div>
-    </div>
-    <div>
-      <div class="resume-section-title">Experience & Projects</div>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="tl-date">2025 — 2026</div>
-          <div class="tl-title">ExoSeekers &amp; Urban Heat Digital Twin</div>
-          <div class="tl-org">ISRO Bharatiya Antariksh Hackathon</div>
-          <div class="tl-desc">Developed ExoSeekers (an AI exoplanet transit pipeline) and Heat Doctor (urban heat digital twin platform) utilizing satellite datasets, ML classifiers (1D CNN + XGBoost), and React/FastAPI.</div>
-        </div>
-        <div class="timeline-item">
-          <div class="tl-date">2023 — 2024</div>
-          <div class="tl-title">Edge AI Predictive Maintenance</div>
-          <div class="tl-org">Tata InnoVent / Final Year Project</div>
-          <div class="tl-desc">Implemented a vibration-based fault detection digital twin system on Raspberry Pi 4 using 1D CNN + LSTM model networks, winning accolades for Edge AI innovation.</div>
-        </div>
-        <div class="timeline-item">
-          <div class="tl-date">Summer 2023</div>
-          <div class="tl-title">Internship — Embedded Systems</div>
-          <div class="tl-org">512 Army Base Workshop</div>
-          <div class="tl-desc">Completed vocational training on maintenance, servicing, and testing of defense communication systems, radar telemetry networks, and optoelectronic weaponry components. Analyzed sensor calibrations and signal feeds to ensure operational readiness.</div>
-        </div>
-      </div>
-      <a href="#" class="download-btn">
-        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download Resume (PDF)
-      </a>
-    </div>
-  </div>
-</section>
+<div id="resume-app-root"></div>
 
 <!-- CERTIFICATIONS -->
-<section id="certifications">
-  <div class="section-eyebrow reveal">Certifications</div>
-  <h2 class="section-heading reveal reveal-delay-1">Credentials &amp; <em>Courses</em></h2>
-  <div class="certs-list">
-    <div class="cert-chip reveal">
-      <div class="cert-icon"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">Java Programming</div><div class="cert-issuer">Udemy / NPTEL</div></div>
-    </div>
-    <div class="cert-chip reveal reveal-delay-1">
-      <div class="cert-icon" style="background:var(--blue);"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">Web Development Bootcamp</div><div class="cert-issuer">Udemy</div></div>
-    </div>
-    <div class="cert-chip reveal reveal-delay-2">
-      <div class="cert-icon" style="background:var(--purple);"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">IoT & Embedded Systems</div><div class="cert-issuer">Coursera / NPTEL</div></div>
-    </div>
-    <div class="cert-chip reveal">
-      <div class="cert-icon" style="background:var(--gold);"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">Data Structures & Algorithms</div><div class="cert-issuer">HackerRank</div></div>
-    </div>
-    <div class="cert-chip reveal reveal-delay-1">
-      <div class="cert-icon" style="background:var(--teal);"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">Python for Data Science</div><div class="cert-issuer">Cognitive Class / IBM</div></div>
-    </div>
-    <div class="cert-chip reveal reveal-delay-2">
-      <div class="cert-icon" style="background:var(--pink);"><svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-      <div><div class="cert-name">PCB Design Fundamentals</div><div class="cert-issuer">Udemy</div></div>
-    </div>
-  </div>
-</section>
+<div id="certifications-app-root"></div>
 
 <!-- CONTACT -->
-<section id="contact">
-  <div class="section-eyebrow reveal">Contact</div>
-  <h2 class="section-heading reveal reveal-delay-1">Let's <em>Connect</em></h2>
-  <div class="contact-grid">
-    <div class="reveal">
-      <p class="contact-intro">I'm always open to exciting opportunities, collaborations, or just a good conversation about technology. Feel free to reach out!</p>
-      <div class="contact-details">
-        <a href="mailto:kanishka.arde@gmail.com" class="contact-detail-item reveal reveal-delay-1">
-          <div class="contact-detail-icon"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div><div class="contact-detail-label">Email</div><div class="contact-detail-value">kanishka.arde@gmail.com</div></div>
-        </a>
-        <a href="https://github.com/kanishkaaa13" target="_blank" class="contact-detail-item reveal reveal-delay-2">
-          <div class="contact-detail-icon"><svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></div>
-          <div><div class="contact-detail-label">GitHub</div><div class="contact-detail-value">kanishkaaa13</div></div>
-        </a>
-        <a href="https://linkedin.com/in/kanishka-arde" target="_blank" class="contact-detail-item reveal reveal-delay-3">
-          <div class="contact-detail-icon" style="background:#eff6ff;"><svg width="18" height="18" fill="var(--blue)" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
-          <div><div class="contact-detail-label">LinkedIn</div><div class="contact-detail-value">Kanishka Arde</div></div>
-        </a>
-      </div>
-      <div id="map-widget-root" class="reveal reveal-delay-4" style="margin-top: 40px;"></div>
-    </div>
-    <form id="contactForm" class="reveal reveal-delay-1">
-      <div class="form-group">
-        <label for="contactName">Your Name</label>
-        <input type="text" id="contactName" placeholder="Jane Smith" required>
-      </div>
-      <div class="form-group">
-        <label for="contactEmail">Email Address</label>
-        <input type="email" id="contactEmail" placeholder="jane@example.com" required>
-      </div>
-      <div class="form-group">
-        <label for="contactMessage">Message</label>
-        <textarea id="contactMessage" placeholder="Hi Kanishka, I'd love to connect about..." required></textarea>
-      </div>
-      <button type="submit" class="form-submit">Send Message <span class="button-arrow">→</span></button>
-      <div class="form-status" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-logo">Kanishka Arde</div>
-  <div class="footer-copy">© 2024 All rights reserved</div>
-  <div class="footer-links">
-    <a href="https://github.com/kanishkaaa13" target="_blank" class="footer-link">GitHub</a>
-    <a href="https://linkedin.com/in/kanishka-arde" target="_blank" class="footer-link">LinkedIn</a>
-  </div>
-</footer>
+<div id="contact-app-root"></div>
+<div id="footer-app-root"></div>
+<div id="command-palette-root"></div>
+<div id="ask-kanishka-root"></div>
 
 <script>
-// Magnetic buttons logic
-document.querySelectorAll('.footer-link, .form-submit, .contact-detail-item, .nav-icon-link').forEach(button => {
-  button.addEventListener('mousemove', e => {
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    button.style.transition = 'none';
-    button.style.transform = `translate3d(${x * 0.35}px, ${y * 0.35}px, 0)`;
-  });
-  button.addEventListener('mouseleave', () => {
-    button.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
-    button.style.transform = 'translate3d(0, 0, 0)';
-  });
-});
-
-
-// Progress bar
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-  document.getElementById('progressBar').style.width = (scrollTop / docHeight * 100) + '%';
-  // Nav scroll class
-  document.getElementById('navbar').classList.toggle('scrolled', scrollTop > 20);
-  // Active nav link
-  document.querySelectorAll('section').forEach(section => {
-    const rect = section.getBoundingClientRect();
-    if (rect.top <= 80 && rect.bottom > 80) {
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === '#' + section.id);
-      });
-    }
-  });
-});
-
-// Reveal on scroll
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
-
-// Skill bars animation
-const skillObserver = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting) {
-      e.target.querySelectorAll('[data-width]').forEach(bar => {
-        setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
-      });
-    }
-  });
-}, { threshold: 0.3 });
-document.querySelectorAll('#about').forEach(el => skillObserver.observe(el));
-
-// Mobile menu
-document.getElementById('hamburger').addEventListener('click', () => {
-  document.getElementById('mobileMenu').classList.toggle('open');
-});
-document.querySelectorAll('.mobile-link').forEach(link => {
-  link.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
-});
-
-// ── HERO VIDEO REDUCED MOTION CONTROL ────────────
-(function() {
-  var video = document.getElementById('hero-video');
-  if (!video) return;
-
-  var mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function checkMotion(e) {
-    if (e.matches) {
-      video.pause();
-    } else {
-      video.play().catch(function() {
-        // Autoplay policy fallback
-      });
-    }
-  }
-
-  checkMotion(mediaQuery);
-  if (typeof mediaQuery.addEventListener === 'function') {
-    mediaQuery.addEventListener('change', checkMotion);
-  } else if (typeof mediaQuery.addListener === 'function') {
-    mediaQuery.addListener(checkMotion);
-  }
-})();
-
-// ── CONTACT FORM MAILTO SUBMISSION ────────────────
-var contactForm = document.getElementById('contactForm');
-if (contactForm) {
-  var formStatus = contactForm.querySelector('.form-status');
-  var submitButton = contactForm.querySelector('.form-submit');
-  contactForm.addEventListener('submit', function(e) {
-    e.preventDefault();
-    if (!formStatus || !submitButton) return;
-    
-    var name = document.getElementById('contactName').value.trim();
-    var email = document.getElementById('contactEmail').value.trim();
-    var message = document.getElementById('contactMessage').value.trim();
-    
-    if (!name || !email || !message) {
-      formStatus.textContent = 'Please complete all fields before sending.';
-      submitButton.disabled = false;
-      return;
-    }
-    
-    submitButton.disabled = true;
-    formStatus.textContent = 'Opening your email client…';
-    
-    var to = 'kanishkaarde99@gmail.com';
-    var subject = 'Portfolio Contact — from ' + name;
-    var body = 'Sender Name: ' + name + '\nSender Email: ' + email + '\n\nMessage:\n' + message;
-    
-    var mailtoLink = 'mailto:' + to + 
-      '?subject=' + encodeURIComponent(subject) + 
-      '&body=' + encodeURIComponent(body);
-    
-    window.location.href = mailtoLink;
-    
-    setTimeout(function() {
-      formStatus.textContent = 'If your email client did not open automatically, you can email me at kanishkaarde99@gmail.com.';
-      submitButton.disabled = false;
-    }, 1500);
-  });
-}
 </script>
 <!-- GSAP (ScrollTrigger) for timeline pin/scrub on desktop -->
 <script src="https://unpkg.com/gsap@3.11.5/dist/gsap.min.js"></script>

@@ -9,8 +9,49 @@ import ResumeSection from "./components/ResumeSection";
 import CertificationsSection from "./components/CertificationsSection";
 import ContactSection from "./components/ContactSection";
 import FooterSection from "./components/FooterSection";
+import CommandPalette from "./components/CommandPalette";
+import LiveProfileStats from "./components/LiveProfileStats";
+import AskKanishka from "./components/AskKanishka";
 import { initSmoothScroll } from "./lib/animations";
 import "./index.css";
+
+function initSectionMotion() {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+  const nav = document.getElementById("navbar");
+  if (!prefersReduced && !isMobile) {
+    const revealItems = Array.from(document.querySelectorAll<HTMLElement>("section:not(#home) > *"));
+    revealItems.forEach((element, index) => {
+      element.classList.add("section-reveal");
+      element.style.setProperty("--reveal-delay", `${(index % 8) * 80}ms`);
+    });
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("section-revealed");
+        currentObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealItems.forEach((element) => observer.observe(element));
+  }
+  if (!nav || prefersReduced) return;
+  let lastY = window.scrollY;
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const currentY = window.scrollY;
+      if (currentY < 80) nav.classList.remove("nav-hidden");
+      else if (currentY > lastY + 4) nav.classList.add("nav-hidden");
+      else if (currentY < lastY - 4) nav.classList.remove("nav-hidden");
+      lastY = currentY;
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+initSectionMotion();
 
 // Initialize Lenis smooth scrolling & GSAP ScrollTrigger integration
 initSmoothScroll();
@@ -52,6 +93,9 @@ const sections: [string, React.ComponentType][] = [
   ["certifications-app-root", CertificationsSection],
   ["contact-app-root", ContactSection],
   ["footer-app-root", FooterSection],
+  ["command-palette-root", CommandPalette],
+  ["live-profile-stats-root", LiveProfileStats],
+  ["ask-kanishka-root", AskKanishka],
 ];
 sections.forEach(([id, Component]) => {
   const root = document.getElementById(id);

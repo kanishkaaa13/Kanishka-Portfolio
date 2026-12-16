@@ -3,10 +3,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Code2, ExternalLink, Github, X } from "lucide-react";
 import facts from "@/data/facts";
 
-const projects = facts.projects.filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
+type Project = { id: string; title: string; summary: string; status: string; category: readonly string[]; stack: readonly string[]; result?: string; statusNote?: string; problem?: string; approach?: string; architectureFlow?: readonly string[]; github?: string };
+const projects = (facts.projects as readonly Project[]).filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
 const categoryOrder = ["AI-ML", "Robotics-IoT", "Web", "Hackathon"];
 const filters = ["All", ...categoryOrder.filter((category) => projects.some((project) => project.category.includes(category as (typeof project.category)[number])))];
-type Project = (typeof projects)[number];
 
 function statusTone(status: string) {
   if (status.startsWith("Completed")) return "completed";
@@ -17,7 +17,7 @@ function statusTone(status: string) {
 }
 
 function isRealUrl(value: unknown): value is string {
-  if (typeof value !== "string" || value === "TODO_CONFIRM") return false;
+  if (typeof value !== "string" || (value as string) === "TODO_CONFIRM") return false;
   try { return new URL(value).protocol === "https:"; } catch { return false; }
 }
 
@@ -55,10 +55,10 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
     return () => { document.removeEventListener("keydown", onKeyDown); document.body.style.overflow = previousOverflow; previousFocus?.focus?.(); };
   }, [onClose]);
 
-  const result = "result" in project && project.result !== "TODO_CONFIRM" ? project.result : null;
-  const note = "statusNote" in project && project.statusNote !== "TODO_CONFIRM" ? project.statusNote : null;
-  const github = "github" in project && isRealUrl(project.github) ? project.github : null;
-  const flow = "architectureFlow" in project ? project.architectureFlow : null;
+  const result = project.result && project.result !== "TODO_CONFIRM" ? project.result : null;
+  const note = project.statusNote && project.statusNote !== "TODO_CONFIRM" ? project.statusNote : null;
+  const github = isRealUrl(project.github) ? project.github : null;
+  const flow = project.architectureFlow;
 
   return <motion.div className="case-modal-scrim" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.div ref={dialogRef} className="case-modal" role="dialog" aria-modal="true" aria-labelledby={`case-title-${project.id}`} initial={{ opacity: 0, y: 18, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }}>
@@ -66,8 +66,8 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
       <div className="case-modal-header"><span className="case-modal-eyebrow">Case study · {project.status}</span><h2 id={`case-title-${project.id}`}>{project.title}</h2></div>
       <div className="case-placeholder" role="img" aria-label="Screenshot coming soon"><span>Screenshot coming soon</span><small>Replace this frame with a project screenshot</small></div>
       <section className="case-section"><h3>Overview</h3><p>{project.summary}</p></section>
-      {"problem" in project && project.problem && <section className="case-section"><h3>Problem</h3><p>{project.problem}</p></section>}
-      {"approach" in project && project.approach && <section className="case-section"><h3>Approach</h3><p>{project.approach}</p></section>}
+      {project.problem && <section className="case-section"><h3>Problem</h3><p>{project.problem}</p></section>}
+      {project.approach && <section className="case-section"><h3>Approach</h3><p>{project.approach}</p></section>}
       {flow && flow.length > 1 && <section className="case-section"><h3>Architecture</h3><PipelineDiagram steps={flow}/></section>}
       <section className="case-section"><h3>Tech stack</h3><div className="case-stack">{project.stack.filter((tech) => tech !== "TODO_CONFIRM").map((tech) => <span key={tech}><Code2 size={12}/>{tech}</span>)}</div></section>
       {result && <section className="case-section"><h3>Result</h3><p>{result}</p></section>}
@@ -105,8 +105,8 @@ export default function ProjectsSection() {
     <motion.div className="projects-data-grid" layout>
       <AnimatePresence mode="popLayout" initial={false}>
         {shown.map((project, index) => {
-          const github = "github" in project && isRealUrl(project.github) ? project.github : null;
-          const result = "result" in project && project.result !== "TODO_CONFIRM" ? project.result : null;
+          const github = isRealUrl(project.github) ? project.github : null;
+          const result = project.result && project.result !== "TODO_CONFIRM" ? project.result : null;
           return <motion.article key={project.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .28 }} className="project-data-card" onMouseMove={(event) => tilt(project.id, event)} onMouseLeave={() => resetTilt(project.id)} style={{ rotateX: tilts[project.id]?.x ?? 0, rotateY: tilts[project.id]?.y ?? 0, transformPerspective: 900 }}>
             <div className="project-data-top"><span className="project-index">{String(index + 1).padStart(2, "0")}</span><span className={`project-status ${statusTone(project.status)}`}>{project.status}</span></div>
             <h3>{project.title}</h3><p className="project-data-summary">{project.summary}</p>
