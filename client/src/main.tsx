@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import { MotionConfig } from "framer-motion";
 import HeroSection from "./components/HeroSection";
 import SkillsCloud from "./components/SkillsCloud";
 import AITimeline from "./components/AITimeline";
@@ -14,6 +15,11 @@ import LiveProfileStats from "./components/LiveProfileStats";
 import AskKanishka from "./components/AskKanishka";
 import { initSmoothScroll } from "./lib/animations";
 import "./index.css";
+
+const lowMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches;
+function mount(root: HTMLElement, Component: React.ComponentType) {
+  createRoot(root).render(<MotionConfig reducedMotion={lowMotion ? "always" : "user"}><Component /></MotionConfig>);
+}
 
 function initSectionMotion() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -51,8 +57,6 @@ function initSectionMotion() {
   }, { passive: true });
 }
 
-initSectionMotion();
-
 // Initialize Lenis smooth scrolling & GSAP ScrollTrigger integration
 initSmoothScroll();
 
@@ -60,31 +64,31 @@ initSmoothScroll();
 
 const galleryRoot = document.getElementById("hero-gallery-root");
 if (galleryRoot) {
-  createRoot(galleryRoot).render(<HeroSection />);
+  mount(galleryRoot, HeroSection);
 }
 
 // 3. Mount Skills Cloud
 const skillsRoot = document.getElementById("skills-cloud-root");
 if (skillsRoot) {
-  createRoot(skillsRoot).render(<SkillsCloud />);
+  mount(skillsRoot, SkillsCloud);
 }
 
 // 4. Mount AI Journey Timeline
 const timelineRoot = document.getElementById("ai-timeline-root");
 if (timelineRoot) {
-  createRoot(timelineRoot).render(<AITimeline />);
+  mount(timelineRoot, AITimeline);
 }
 
 // 6. Mount the data-driven project grid and case study modal
 const projectsRoot = document.getElementById("projects-app-root");
 if (projectsRoot) {
-  createRoot(projectsRoot).render(<ProjectsSection />);
+  mount(projectsRoot, ProjectsSection);
 }
 
 // 7. Mount Animated Stats
 const statsRoot = document.getElementById("animated-stats-root");
 if (statsRoot) {
-  createRoot(statsRoot).render(<AnimatedStats />);
+  mount(statsRoot, AnimatedStats);
 }
 
 const sections: [string, React.ComponentType][] = [
@@ -99,8 +103,10 @@ const sections: [string, React.ComponentType][] = [
 ];
 sections.forEach(([id, Component]) => {
   const root = document.getElementById(id);
-  if (root) createRoot(root).render(<Component />);
+  if (root) mount(root, Component);
 });
+
+window.setTimeout(initSectionMotion, 0);
 
 // 8. Wire project card clicks and keyboard activation to open detail modal
 document.querySelectorAll(".project-card[id]").forEach((card) => {

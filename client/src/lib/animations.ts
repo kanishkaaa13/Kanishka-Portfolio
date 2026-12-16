@@ -17,7 +17,7 @@ export function initSmoothScroll(): Lenis | null {
   if (typeof window === "undefined") return null;
 
   const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
+    "(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)"
   ).matches;
 
   if (prefersReducedMotion) {

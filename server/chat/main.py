@@ -1,5 +1,4 @@
 from collections import defaultdict, deque
-from datetime import datetime, timezone
 from pathlib import Path
 import json
 import os
@@ -26,8 +25,7 @@ class AskRequest(BaseModel):
 
 
 def fact_chunks() -> list[str]:
-    chunks = [f"{FACTS['name']} is an Electronics & Telecommunication Engineering student."]
-    chunks.extend(FACTS.get("education", []))
+    chunks = list(FACTS.get("education", []))
     chunks.extend(FACTS.get("hackathons", []))
     chunks.extend(FACTS.get("projects", []))
     chunks.append(f"Email: {FACTS['email']}. Location: {FACTS['location']}.")
@@ -40,9 +38,14 @@ STOPWORDS = {"what", "where", "when", "which", "who", "does", "with", "about", "
 
 
 def retrieve(question: str) -> str:
-    tokens = {word for word in re.findall(r"[a-z0-9+#]+", question.lower()) if len(word) > 1 and word not in STOPWORDS}
+    raw_tokens = {word for word in re.findall(r"[a-z0-9+#]+", question.lower()) if len(word) > 1 and word not in STOPWORDS}
+    tokens = {word[:-1] if word.endswith("s") and len(word) > 4 else word for word in raw_tokens}
     if not tokens:
         return FALLBACK
+    if tokens == {"project"}:
+        return " ".join(FACTS.get("projects", [])) or FALLBACK
+    if tokens == {"hackathon"}:
+        return " ".join(FACTS.get("hackathons", [])) or FALLBACK
     scored = []
     for chunk in CHUNKS:
         words = set(re.findall(r"[a-z0-9+#]+", chunk.lower()))

@@ -63,11 +63,11 @@ function Wave({ mobile }: { mobile: boolean }) {
 }
 
 export default function HeroParticleField() {
-  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches);
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 768px), (pointer: coarse)").matches);
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [webgl, setWebgl] = useState(true);
   useEffect(() => {
-    const size = window.matchMedia("(max-width: 700px)");
+    const size = window.matchMedia("(max-width: 768px), (pointer: coarse)");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const resize = () => setMobile(size.matches);
     const motionChange = () => setReduced(motion.matches);
@@ -75,6 +75,6 @@ export default function HeroParticleField() {
     try { const canvas = document.createElement("canvas"); setWebgl(!!(canvas.getContext("webgl2") || canvas.getContext("webgl"))); } catch { setWebgl(false); }
     return () => { size.removeEventListener("change", resize); motion.removeEventListener("change", motionChange); };
   }, []);
-  if (reduced || !webgl) return <div className="hero-particle-static" aria-hidden="true" />;
+  if (reduced || mobile || !webgl) return <div className="hero-particle-static" aria-hidden="true" />;
   return <div className="hero-particle-field" aria-hidden="true"><Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 12], fov: 48 }} gl={{ alpha: true, antialias: false }} fallback={<div className="hero-particle-static" />}><Wave mobile={mobile} /></Canvas></div>;
 }

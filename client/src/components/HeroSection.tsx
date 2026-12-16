@@ -11,7 +11,7 @@ export default function HeroSection() {
   const [activeProject, setActiveProject] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
-    if (paused || featuredProjects.length < 2) return;
+    if (paused || featuredProjects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches) return;
     const timer = window.setInterval(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
     return () => window.clearInterval(timer);
   }, [paused]);

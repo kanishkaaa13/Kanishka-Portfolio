@@ -3,7 +3,7 @@ import { ArrowUpRight, Copy, FileText, Github, Linkedin, Search } from "lucide-r
 import facts from "@/data/facts";
 
 type Action = { id: string; label: string; detail?: string; run: () => void };
-const sections = [["Home", "home"], ["About", "about"], ["Education", "education"], ["Projects", "portfolio"], ["Resume", "resume"], ["Contact", "contact"]] as const;
+const sections = [["Home", "home"], ["About", "about"], ["AI Journey", "ai-journey"], ["Education", "education"], ["Projects", "portfolio"], ["Resume", "resume"], ["Contact", "contact"]] as const;
 const validProjects = facts.projects.filter((project) => project.summary !== "TODO_CONFIRM" && (project.status as string) !== "TODO_CONFIRM");
 
 export default function CommandPalette() {

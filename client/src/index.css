@@ -1473,3 +1473,4 @@ footer { background: #070a12 !important; border-color: var(--site-border) !impor
 .ask-form input:focus { border-color:#879eff; }.ask-form input::placeholder { color:var(--text-low,#98a1b6); }.ask-form button:disabled { opacity:.4; cursor:not-allowed; }
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 @media(max-width:600px) { .ask-widget { right:14px; bottom:14px; } .ask-panel { height:min(480px,calc(100dvh - 96px)); } }
+@media (max-width:768px), (pointer:coarse) { .hero-stars i, .hero-sparkle, .hero-scroll-cue { animation:none!important; } .hero-sparkle { display:none!important; } }
