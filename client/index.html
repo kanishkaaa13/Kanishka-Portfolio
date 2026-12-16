@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kanishka Arde - E&TC Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Reenie+Beanie&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#faf8f4;--ink:#1a1814;--ink-soft:#3d3930;--muted:#8a8278;--border:#e8e3da;--pink:#e91e7a;--pink-light:#fce4ec;--purple:#7c5cbf;--blue:#2563eb;--green:#059669;--teal:#0891b2;--gold:#d97706;--tb:#0d1117;--tg:#3fb950;--white:#ffffff;--alt:#f0ede6;
 --shadow-xs:0 1px 4px rgba(0,0,0,0.04);
@@ -360,7 +360,6 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 </style>
 </head>
 <body>
-<div id="custom-cursor-root"></div>
 <div class="progress-bar" id="progressBar"></div>
 
 <nav id="navbar">
@@ -421,8 +420,8 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 
 <!-- ABOUT (Second Page) — NOW INCLUDES YOUR PHOTO -->
 <section id="about">
-  <div class="section-eyebrow reveal">About Me</div>
-  <h2 class="section-heading reveal reveal-delay-1">Crafting <em>solutions</em><br>at the intersection</h2>
+  <div class="section-eyebrow reveal">— About Me</div>
+  <h2 class="section-heading reveal reveal-delay-1">Crafting solutions<br><em>at the intersection</em></h2>
   <div class="about-grid">
 
     <!-- PHOTO COLUMN (NEW) -->
@@ -458,54 +457,29 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
     <!-- TEXT COLUMN -->
     <div class="reveal-right reveal-delay-1">
       <div class="bio-title">My Story</div>
-      <p class="about-body">I'm an Electronics &amp; Telecommunication Engineering graduate with a deep passion for <strong>bridging hardware and software</strong> — from embedded systems to full-stack development.</p>
-      <blockquote class="about-quote">"I thrive at the intersection of circuits and code — designing robust systems from the physical layer up to the cloud."</blockquote>
-      <p class="about-body">My fascination with Electronics &amp; Telecommunications stems from the magic of invisible signals and physical circuits. Deciphering communication protocols, programming microcontrollers, and observing real-world data transition into digital actions is what inspires me. I love creating systems where elegant software meets physical hardware precision.</p>
-      <p class="about-body">I believe technology should solve real-world problems elegantly, combining hardware precision with software scalability to deliver robust end-to-end solutions.</p>
+      <p class="about-body">I'm a final-year Electronics &amp; Telecommunication Engineering student at I2IT, Pune, interested in where AI meets real hardware. My projects range from an exoplanet-detection pipeline built for ISRO's Bharatiya Antariksh Hackathon to MediBot, a hospital delivery robot I'm simulating in Webots with hardware planned for next semester.</p>
+      <blockquote class="about-quote">"I thrive at the intersection of circuits and code"</blockquote>
+      <p class="about-body">I enjoy building systems that connect intelligent software with the physical world, from detecting exoplanets in TESS light curves to planning a hospital robot's route.</p>
       <div class="currently-building">
         <span class="cb-dot"></span>
-        Currently Building: Curved 3D Gallery Component
+        Currently building: MediBot (hardware phase next semester)
       </div>
-      <div id="animated-stats-root"></div>
+      <div class="currently-building learning-chip"><span class="cb-dot"></span>Currently learning: TODO_CONFIRM</div>
     </div>
 
     <!-- SKILLS COLUMN -->
     <div class="reveal-scale reveal-delay-2">
       <div id="skills-cloud-root"></div>
-      <div class="system-health">
-        <div class="sh-titlebar">
-          <div class="sh-win-btn close"></div>
-          <div class="sh-win-btn minimize"></div>
-          <div class="sh-win-btn expand"></div>
-          <span class="sh-titlebar-text">kanishka@portfolio ~ programming_proficiency</span>
-        </div>
-        <div class="sh-body">
-        <div class="sh-header"><div class="sh-dot"></div> $ programming_proficiency</div>
-        <div class="sh-item">
-          <div class="sh-label"><span>Java / OOP</span><span>88%</span></div>
-          <div class="sh-bar-bg"><div class="sh-bar-fill java" data-width="88"></div></div>
-        </div>
-        <div class="sh-item">
-          <div class="sh-label"><span>Python</span><span>80%</span></div>
-          <div class="sh-bar-bg"><div class="sh-bar-fill python" data-width="80"></div></div>
-        </div>
-        <div class="sh-item">
-          <div class="sh-label"><span>SQL / Databases</span><span>75%</span></div>
-          <div class="sh-bar-bg"><div class="sh-bar-fill sql" data-width="75"></div></div>
-        </div>
-        <div class="sh-item">
-          <div class="sh-label"><span>DSA</span><span>72%</span></div>
-          <div class="sh-bar-bg"><div class="sh-bar-fill dsa" data-width="72"></div></div>
-        </div>
-      </div>
+      
     </div>
   </div>
+  <div id="animated-stats-root"></div>
 </section>
 
 <!-- AI JOURNEY TIMELINE -->
 <section id="ai-journey">
-  <div class="section-eyebrow reveal" style="color:rgba(255,255,255,.4);">My AI Journey</div>
-  <h2 class="section-heading reveal reveal-delay-1" style="color:#fff;">From Circuits to <em style="color:rgba(255,255,255,.6);">Intelligence</em></h2>
+  <div class="section-eyebrow reveal">My AI Journey</div>
+  <h2 class="section-heading reveal reveal-delay-1">From Circuits to <em>Intelligence</em></h2>
   <div id="ai-timeline-root"></div>
 </section>
 

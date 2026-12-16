@@ -1,204 +1,54 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import HeroText from "./HeroText";
 import HeroButtons from "./HeroButtons";
-import HeroPreloader from "./HeroPreloader";
 import HeroParticleField from "./HeroParticleField";
 import facts from "@/data/facts";
 
+const featuredProjects = facts.projects.filter((project) => "featured" in project && project.featured);
+
 export default function HeroSection() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [showPreloader, setShowPreloader] = useState(true);
-  const [cursorPosition, setCursorPosition] = useState({ x: 50, y: 32 });
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [showScrollCue, setShowScrollCue] = useState(true);
   const [activeProject, setActiveProject] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
+  const [paused, setPaused] = useState(false);
   useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const alreadyShown = sessionStorage.getItem("hero-intro-shown") === "true";
-    if (reducedMotion || alreadyShown) {
-      setShowPreloader(false);
-      setIsLoaded(true);
-    }
-  }, []);
+    if (paused || featuredProjects.length < 2) return;
+    const timer = window.setInterval(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+  const step = (direction: number) => setActiveProject((value) => (value + direction + featuredProjects.length) % featuredProjects.length);
+  const project = featuredProjects[activeProject];
+  const openProject = () => window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: `project-${project.id}` } }));
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const nextProgress = Math.min(1, window.scrollY / Math.max(260, window.innerHeight * 0.6));
-      setScrollProgress(nextProgress);
-      setShowScrollCue(window.scrollY < 24);
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const prefersFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!prefersFinePointer) {
-      return;
-    }
-
-    const handlePointerMove = (event: MouseEvent) => {
-      const x = (event.clientX / window.innerWidth) * 100;
-      const y = (event.clientY / window.innerHeight) * 100;
-      setCursorPosition({ x, y });
-    };
-
-    window.addEventListener("mousemove", handlePointerMove);
-    return () => window.removeEventListener("mousemove", handlePointerMove);
-  }, []);
-
-  useEffect(() => {
-    if (isPaused) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setActiveProject((value) => (value + 1) % facts.projects.length);
-    }, 4000);
-
-    return () => window.clearInterval(interval);
-  }, [isPaused]);
-
-  const handleLoaderComplete = () => {
-    setIsLoaded(true);
-    sessionStorage.setItem("hero-intro-shown", "true");
-  };
-
-  const handleCenterpieceMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: y * -5, y: x * 8 });
-  };
-
-  const handleCenterpieceLeave = () => {
-    setTilt({ x: 0, y: 0 });
-  };
-
-  const handleCarouselChange = (direction: 1 | -1) => {
-    setIsPaused(true);
-    setActiveProject((value) => (value + direction + facts.projects.length) % facts.projects.length);
-  };
-
-  const featuredProject = facts.projects[activeProject];
-  const openFeaturedProject = () => {
-    window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: featuredProject.id } }));
-  };
-
-  return (
-    <div className="hero-shell">
-      <AnimatePresence>
-        {showPreloader && !isLoaded && <HeroPreloader onComplete={handleLoaderComplete} />}
-      </AnimatePresence>
-
-      <div className="hero-backdrop" />
-      <HeroParticleField />
-      <motion.div
-        className="hero-radial"
-        animate={{ opacity: 0.9, scale: 1 }}
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        style={{
-          background: `radial-gradient(circle at ${cursorPosition.x}% ${cursorPosition.y}%, rgba(98, 171, 255, 0.24), transparent 36%)`,
-          opacity: isLoaded ? 1 : 0,
-        }}
-      />
-      <motion.div
-        className="hero-ghost"
-        animate={{
-          y: `${-14 + scrollProgress * 42}%`,
-          opacity: 1 - scrollProgress * 0.8,
-          scale: 1 - scrollProgress * 0.03,
-        }}
-        transition={{ duration: 0.35, ease: "easeOut" }}
-      >
-        PORTFOLIO
-      </motion.div>
-
-      <div className="hero-stage">
-        <div className="hero-front">
-          <div className="hero-front-scrim" aria-hidden />
+  return <div className="hero-shell">
+    <div className="hero-backdrop" />
+    <HeroParticleField />
+    <div className="hero-stars" aria-hidden="true">{Array.from({ length: 80 }, (_, i) => <i key={i} style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 9) * -0.55}s`, opacity: 0.2 + (i % 5) * 0.1 }} />)}</div>
+    <div className="hero-stage">
+      <div className="hero-front">
+        <div className="hero-front-scrim" aria-hidden="true" />
+        <motion.div className="hero-front-content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}>
           <HeroText />
           <HeroButtons />
-        </div>
-      </div>
-
-      <motion.div
-        className="hero-centerpiece"
-        initial={{ opacity: 0, y: 16, scale: 0.94 }}
-        animate={
-          isLoaded && scrollProgress > 0.08
-            ? { opacity: 1, y: 0, scale: 1, pointerEvents: "auto" as const }
-            : { opacity: 0, y: 16, scale: 0.94, pointerEvents: "none" as const }
-        }
-        transition={{ duration: 0.55, ease: "easeOut" }}
-        onMouseMove={handleCenterpieceMove}
-        onMouseLeave={handleCenterpieceLeave}
-        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
-      >
-        <motion.div
-          className="hero-orbit"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-        />
-        <div className="hero-orbit hero-orbit-inner" />
-        <div className="hero-core">
-          <div className="hero-core-glow" />
-          <span>AI</span>
-        </div>
-      </motion.div>
-
-      <motion.div
-        className="hero-carousel"
-        initial={{ opacity: 0, y: 16 }}
-        animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-        transition={{ duration: 0.55, ease: "easeOut", delay: 0.25 }}
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div className="hero-carousel-controls">
-          <button type="button" aria-label="Previous project" onClick={() => handleCarouselChange(-1)}>
-            ←
-          </button>
-          <div className="hero-carousel-label">Featured Project</div>
-          <button type="button" aria-label="Next project" onClick={() => handleCarouselChange(1)}>
-            →
-          </button>
-        </div>
-        <motion.div
-          key={featuredProject.id}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="hero-carousel-title"
-        >
-          <div className="featured-project-copy">
-            {featuredProject.status && <span className="featured-project-status">{featuredProject.status}</span>}
-            <strong>{featuredProject.name}</strong>
-            <span className="featured-project-description">{featuredProject.description}</span>
-            <div className="featured-project-tags">
-              {featuredProject.tags.map((tag) => <span key={tag}>{tag}</span>)}
-            </div>
-          </div>
-          <button type="button" className="featured-project-link" onClick={openFeaturedProject}>
-            View Project Case Study <span aria-hidden="true">→</span>
-          </button>
         </motion.div>
-      </motion.div>
-
-      <motion.div
-        className="hero-scroll-cue"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: showScrollCue ? 1 : 0, y: showScrollCue ? [0, 6, 0] : 0 }}
-        transition={{ duration: 0.4, ease: "easeOut", repeat: showScrollCue ? Infinity : 0 }}
-      >
-        <span />
-      </motion.div>
+      </div>
     </div>
-  );
+    <motion.div className="hero-carousel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.54 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="hero-carousel-controls">
+        <div className="hero-carousel-label">Featured Project</div>
+        <div className="hero-carousel-arrows"><button type="button" aria-label="Previous project" onClick={() => step(-1)}>←</button><button type="button" aria-label="Next project" onClick={() => step(1)}>→</button></div>
+      </div>
+      <motion.div key={project.id} className="hero-carousel-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+        <div className="featured-project-copy"><strong>{project.title}</strong><div className="featured-project-tags">{("featuredTags" in project ? project.featuredTags : project.stack.slice(0, 3)).map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+        <button type="button" className="featured-project-link" onClick={openProject}>
+          <svg className="featured-project-art" viewBox="0 0 150 90" aria-hidden="true">
+            <defs><linearGradient id="art-bg" x2="1" y2="1"><stop stopColor="#18254b"/><stop offset="1" stopColor="#070d19"/></linearGradient><linearGradient id="art-line"><stop stopColor="#6a4fd6"/><stop offset="1" stopColor="#6fe0ff"/></linearGradient></defs>
+            <rect width="150" height="90" rx="10" fill="url(#art-bg)" />
+            {[20, 42, 64, 86, 108, 130].map((x) => <path key={x} d={`M${x} 0V90`} stroke="#9bbaff" strokeOpacity=".1" />)}{[18, 38, 58, 78].map((y) => <path key={y} d={`M0 ${y}H150`} stroke="#9bbaff" strokeOpacity=".1" />)}
+            {project.id === "medibot" ? <><path d="M24 66L50 55 70 61 88 30 122 26" fill="none" stroke="url(#art-line)" strokeWidth="3"/><circle cx="24" cy="66" r="5" fill="#6fe0ff"/><circle cx="122" cy="26" r="5" fill="#6fe0ff"/><rect x="65" y="42" width="15" height="13" rx="3" fill="#7a91ff"/><path d="M69 42v-5h7v5" stroke="#7a91ff" fill="none"/></> : <><path d="M8 25C28 25 35 26 47 28S60 55 75 58 94 41 107 39 126 38 142 37" fill="none" stroke="url(#art-line)" strokeWidth="3"/><path d="M8 25C28 25 35 26 47 28S60 55 75 58 94 41 107 39 126 38 142 37V80H8Z" fill="#4f6df5" fillOpacity=".12"/></>}
+          </svg><span className="featured-project-caption">View Project Case Study <span aria-hidden="true">→</span></span>
+        </button>
+      </motion.div>
+    </motion.div>
+    <div className="hero-sparkle" aria-hidden="true">✦</div>
+  </div>;
 }

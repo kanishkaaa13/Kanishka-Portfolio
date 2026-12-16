@@ -1,95 +1,41 @@
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import facts from "@/data/facts";
 
-interface StatItem {
-  target: number;
-  suffix: string;
-  label: string;
-  gradient: string;
-}
-
-const STATS: StatItem[] = [
-  { target: 10, suffix: "+", label: "Projects Completed", gradient: "linear-gradient(135deg, #e91e7a, #7c5cbf)" },
-  { target: 4, suffix: "+", label: "Years of Study", gradient: "linear-gradient(135deg, #7c5cbf, #2563eb)" },
-  { target: 6, suffix: "+", label: "Certifications", gradient: "linear-gradient(135deg, #0891b2, #059669)" },
-  { target: 63, suffix: "", label: "Exoplanet Candidates", gradient: "linear-gradient(135deg, #d97706, #e91e7a)" },
+const primeTargets = Number(facts.projects.find((project) => project.id === "exoseekers")?.result?.match(/\d+/)?.[0] ?? 0);
+const STATS = [
+  { target: facts.projects.length, label: "Projects" },
+  { target: facts.hackathons.length, label: "Hackathons" },
+  { target: primeTargets, label: "Prime targets (ExoSeekers)" },
 ];
 
-function useCountUp(target: number, duration: number, start: boolean): number {
+function useCountUp(target: number, start: boolean) {
   const [count, setCount] = useState(0);
-
   useEffect(() => {
     if (!start) return;
-    let startTime: number | null = null;
-    let raf: number;
-
-    function animate(ts: number) {
-      if (!startTime) startTime = ts;
-      const elapsed = ts - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.round(eased * target));
-      if (progress < 1) {
-        raf = requestAnimationFrame(animate);
-      }
-    }
-
+    let startTime: number | undefined;
+    let raf = 0;
+    const animate = (time: number) => {
+      startTime ??= time;
+      const progress = Math.min((time - startTime) / 1100, 1);
+      setCount(Math.round(target * (1 - (1 - progress) ** 3)));
+      if (progress < 1) raf = requestAnimationFrame(animate);
+    };
     raf = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(raf);
-  }, [target, duration, start]);
-
+  }, [start, target]);
   return count;
 }
 
-function StatCard({ stat, index }: { stat: StatItem; index: number }) {
+function StatCard({ target, label, index }: { target: number; label: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.5 });
-  const count = useCountUp(stat.target, 1200, isInView);
-
-  const hoverBorderColors = [
-    "rgba(233,30,122,0.25)",
-    "rgba(124,92,191,0.25)",
-    "rgba(8,145,178,0.25)",
-    "rgba(217,119,6,0.25)",
-  ];
-
-  return (
-    <motion.div
-      ref={ref}
-      className="stat-card"
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = hoverBorderColors[index] || hoverBorderColors[0];
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLDivElement).style.borderColor = "";
-      }}
-    >
-      <div
-        className="stat-number"
-        style={{
-          background: stat.gradient,
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-        }}
-      >
-        {count}{stat.suffix}
-      </div>
-      <div className="stat-label">{stat.label}</div>
-    </motion.div>
-  );
+  const visible = useInView(ref, { once: true, amount: 0.3 });
+  const count = useCountUp(target, visible);
+  return <motion.div ref={ref} className="stat-card" initial={{ opacity: 0, y: 12 }} animate={visible ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.45, delay: index * 0.08 }}>
+    <div className="stat-number">{count}</div><div className="stat-label">{label}</div>
+  </motion.div>;
 }
 
 export default function AnimatedStats() {
-  return (
-    <div className="about-stats">
-      {STATS.map((stat, i) => (
-        <StatCard key={i} stat={stat} index={i} />
-      ))}
-    </div>
-  );
+  return <div className="about-stats">{STATS.map((stat, index) => <StatCard key={stat.label} {...stat} index={index} />)}</div>;
 }

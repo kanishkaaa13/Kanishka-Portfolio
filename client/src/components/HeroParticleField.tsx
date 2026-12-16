@@ -1,116 +1,80 @@
-import { useEffect, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-/** Lightweight, self-drawn point-cloud wave with a static reduced-motion/mobile fallback. */
-export default function HeroParticleField() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+function Wave({ mobile }: { mobile: boolean }) {
+  const pointsRef = useRef<THREE.Points>(null);
+  const pointer = useRef({ x: 0, y: 0 });
+  const { camera, gl, setFrameloop } = useThree();
+  const geometry = useMemo(() => {
+    const columns = mobile ? 80 : 150;
+    const rows = mobile ? 50 : 100;
+    const positions = new Float32Array(columns * rows * 3);
+    const colors = new Float32Array(columns * rows * 3);
+    const purple = new THREE.Color("#6a4fd6");
+    const blue = new THREE.Color("#4f8bff");
+    const cyan = new THREE.Color("#6fe0ff");
+    for (let row = 0; row < rows; row++) for (let col = 0; col < columns; col++) {
+      const i = row * columns + col;
+      const x = (col / (columns - 1) - 0.5) * 15;
+      const y = (row / (rows - 1) - 0.5) * 6;
+      positions.set([x, y, 0], i * 3);
+      const u = col / (columns - 1);
+      const color = u < 0.5 ? purple.clone().lerp(blue, u * 2) : blue.clone().lerp(cyan, (u - 0.5) * 2);
+      colors.set([color.r, color.g, color.b], i * 3);
+    }
+    const result = new THREE.BufferGeometry();
+    result.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    result.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    return result;
+  }, [mobile]);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const isMobile = window.matchMedia("(max-width: 700px)");
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let visible = true;
-    let pointerX = 0;
-    let pointerY = 0;
-    const columns = isMobile.matches ? 30 : 58;
-    const rows = isMobile.matches ? 17 : 28;
-    const points = Array.from({ length: columns * rows }, (_, index) => ({
-      column: index % columns,
-      row: Math.floor(index / columns),
-    }));
-
-    const resize = () => {
-      const bounds = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = bounds.width;
-      height = bounds.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw(performance.now());
-    };
-
-    const draw = (time: number) => {
-      if (!width || !height) return;
-      const animate = !reducedMotion.matches && !isMobile.matches;
-      const phase = animate ? time * 0.00042 : 0;
-      const shiftX = animate ? pointerX * 12 : 0;
-      const shiftY = animate ? pointerY * 8 : 0;
-      context.clearRect(0, 0, width, height);
-
-      const projected = points.map(({ column, row }) => {
-        const u = column / (columns - 1);
-        const v = row / (rows - 1);
-        const x = (u - 0.5) * width * 1.22 + shiftX;
-        const wave = Math.sin(u * 9 + phase) * 0.13 + Math.cos(u * 5.2 - phase * 0.7) * 0.09;
-        const ridge = Math.exp(-Math.pow((u - 0.54) * 3.2, 2)) * 0.11;
-        const y = height * (0.45 + wave + ridge) + (v - 0.5) * height * 0.44 + shiftY;
-        const depth = 1 - Math.abs(v - 0.5) * 1.25;
-        return { x, y, alpha: Math.max(0.08, depth * (0.34 + (Math.sin(column * 2.3 + row * 4.1) + 1) * 0.18)) };
-      });
-
-      context.lineWidth = 0.65;
-      for (let row = 0; row < rows; row += 1) {
-        for (let column = 0; column < columns; column += 1) {
-          const index = row * columns + column;
-          const point = projected[index];
-          context.fillStyle = `rgba(151, 198, 255, ${point.alpha})`;
-          context.beginPath();
-          context.arc(point.x, point.y, row % 4 === 0 ? 1.35 : 0.9, 0, Math.PI * 2);
-          context.fill();
-
-          if (column + 1 < columns) {
-            const next = projected[index + 1];
-            context.strokeStyle = `rgba(89, 155, 231, ${point.alpha * 0.24})`;
-            context.beginPath();
-            context.moveTo(point.x, point.y);
-            context.lineTo(next.x, next.y);
-            context.stroke();
-          }
-          if (row + 1 < rows && column % 2 === 0) {
-            const below = projected[index + columns];
-            context.strokeStyle = `rgba(100, 128, 222, ${point.alpha * 0.12})`;
-            context.beginPath();
-            context.moveTo(point.x, point.y);
-            context.lineTo(below.x, below.y);
-            context.stroke();
-          }
-        }
-      }
-      if (animate && visible) frame = window.requestAnimationFrame(draw);
-    };
-
-    const onPointerMove = (event: PointerEvent) => {
-      pointerX = event.clientX / window.innerWidth - 0.5;
-      pointerY = event.clientY / window.innerHeight - 0.5;
-    };
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      window.cancelAnimationFrame(frame);
-      if (visible) frame = window.requestAnimationFrame(draw);
-    });
+    const canvas = gl.domElement;
+    const observer = new IntersectionObserver(([entry]) => setFrameloop(entry.isIntersecting ? "always" : "never"));
     observer.observe(canvas);
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    reducedMotion.addEventListener("change", resize);
-    isMobile.addEventListener("change", resize);
-    resize();
-    if (!reducedMotion.matches && !isMobile.matches) frame = window.requestAnimationFrame(draw);
-
-    return () => {
-      observer.disconnect();
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onPointerMove);
-      reducedMotion.removeEventListener("change", resize);
-      isMobile.removeEventListener("change", resize);
+    const onMove = (event: PointerEvent) => {
+      pointer.current.x = (event.clientX / window.innerWidth - 0.5) * 0.12;
+      pointer.current.y = (0.5 - event.clientY / window.innerHeight) * 0.08;
     };
-  }, []);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => { observer.disconnect(); window.removeEventListener("pointermove", onMove); };
+  }, [gl, setFrameloop]);
 
-  return <canvas ref={canvasRef} className="hero-particle-field" aria-hidden="true" />;
+  useFrame(({ clock }) => {
+    const object = pointsRef.current;
+    if (!object) return;
+    const position = object.geometry.attributes.position as THREE.BufferAttribute;
+    const t = clock.elapsedTime * (Math.PI * 2 / 14);
+    const a = position.array as Float32Array;
+    for (let i = 0; i < a.length; i += 3) {
+      const x = a[i], y = a[i + 1];
+      a[i + 2] = Math.sin(x * 0.72 + t) * 0.55 + Math.cos(y * 1.05 - t * 0.8) * 0.34 + Math.sin((x + y) * 0.36 - t) * 0.25;
+    }
+    position.needsUpdate = true;
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.current.x, 0.025);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, pointer.current.y, 0.025);
+    camera.lookAt(0, 0, 0);
+  });
+
+  return <points ref={pointsRef} geometry={geometry} rotation={[-0.18, 0, -0.08]}>
+    <pointsMaterial size={mobile ? 0.025 : 0.022} vertexColors transparent opacity={0.8} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
+  </points>;
+}
+
+export default function HeroParticleField() {
+  const [mobile, setMobile] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches);
+  const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [webgl, setWebgl] = useState(true);
+  useEffect(() => {
+    const size = window.matchMedia("(max-width: 700px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const resize = () => setMobile(size.matches);
+    const motionChange = () => setReduced(motion.matches);
+    size.addEventListener("change", resize); motion.addEventListener("change", motionChange);
+    try { const canvas = document.createElement("canvas"); setWebgl(!!(canvas.getContext("webgl2") || canvas.getContext("webgl"))); } catch { setWebgl(false); }
+    return () => { size.removeEventListener("change", resize); motion.removeEventListener("change", motionChange); };
+  }, []);
+  if (reduced || !webgl) return <div className="hero-particle-static" aria-hidden="true" />;
+  return <div className="hero-particle-field" aria-hidden="true"><Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 12], fov: 48 }} gl={{ alpha: true, antialias: false }} fallback={<div className="hero-particle-static" />}><Wave mobile={mobile} /></Canvas></div>;
 }
