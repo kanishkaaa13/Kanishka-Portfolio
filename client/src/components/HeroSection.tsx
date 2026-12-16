@@ -1,15 +1,22 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import HeroText from "./HeroText";
 import HeroButtons from "./HeroButtons";
-import HeroParticleField from "./HeroParticleField";
 import facts from "@/data/facts";
+
+const HeroParticleField = lazy(() => import("./HeroParticleField"));
 
 const featuredProjects = facts.projects.filter((project) => "featured" in project && project.featured);
 
 export default function HeroSection() {
   const [activeProject, setActiveProject] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches) return;
+    const timer = window.setTimeout(() => setSceneReady(true), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
   useEffect(() => {
     if (paused || featuredProjects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches) return;
     const timer = window.setInterval(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
@@ -17,11 +24,12 @@ export default function HeroSection() {
   }, [paused]);
   const step = (direction: number) => setActiveProject((value) => (value + direction + featuredProjects.length) % featuredProjects.length);
   const project = featuredProjects[activeProject];
+  if (!project) return null;
   const openProject = () => window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: `project-${project.id}` } }));
 
   return <div className="hero-shell">
     <div className="hero-backdrop" />
-    <HeroParticleField />
+    {sceneReady ? <Suspense fallback={<div className="hero-particle-static" aria-hidden="true" />}><HeroParticleField /></Suspense> : <div className="hero-particle-static" aria-hidden="true" />}
     <div className="hero-stars" aria-hidden="true">{Array.from({ length: 80 }, (_, i) => <i key={i} style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 9) * -0.55}s`, opacity: 0.2 + (i % 5) * 0.1 }} />)}</div>
     <div className="hero-stage">
       <div className="hero-front">
