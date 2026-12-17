@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kanishka Arde - E&TC Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<title>Kanishka Arde | AI &amp; Embedded Systems Engineer</title>
+<meta name="description" content="Portfolio of Kanishka Arde, an Electronics and Telecommunication Engineering student building AI and embedded systems projects." />
+<meta property="og:title" content="Kanishka Arde | AI &amp; Embedded Systems Engineer" />
+<meta property="og:description" content="Building AI systems that sense, understand, and act in the physical world." />
+<meta property="og:image" content="/opengraph.jpg" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#faf8f4;--ink:#1a1814;--ink-soft:#3d3930;--muted:#8a8278;--border:#e8e3da;--pink:#e91e7a;--pink-light:#fce4ec;--purple:#7c5cbf;--blue:#2563eb;--green:#059669;--teal:#0891b2;--gold:#d97706;--tb:#0d1117;--tg:#3fb950;--white:#ffffff;--alt:#f0ede6;
 --shadow-xs:0 1px 4px rgba(0,0,0,0.04);
@@ -21,8 +26,8 @@ body.custom-cursor-active{cursor:none;}
 .cursor-ring{width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;transition:width .3s,height .3s,opacity .3s;}
 .cursor-ring.hovered{width:60px;height:60px;opacity:.4;}
 .progress-bar{position:fixed;top:64px;left:0;width:0%;height:2px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));z-index:1001;transition:width 0.15s linear;}
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:64px;background:rgba(250,248,244,.93);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,227,218,.6);transition:box-shadow .3s,height .35s cubic-bezier(.16,1,.3,1),padding .35s cubic-bezier(.16,1,.3,1),backdrop-filter .3s;}
-nav.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.09);height:50px;backdrop-filter:blur(32px) saturate(1.4);}
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:64px;background:rgba(250,248,244,.93);backdrop-filter:blur(20px);border-bottom:1px solid rgba(232,227,218,.6);transition:box-shadow .3s,height .35s cubic-bezier(.16,1,.3,1),padding .35s cubic-bezier(.16,1,.3,1),backdrop-filter .3s;}
+#navbar.scrolled{box-shadow:0 4px 32px rgba(0,0,0,.09);height:50px;backdrop-filter:blur(32px) saturate(1.4);}
 .nav-logo{font-family:'Cormorant Garamond',serif;font-size:0.95rem;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap;}
 .nav-center{display:flex;align-items:center;gap:2px;}
 .nav-link{text-decoration:none;color:var(--ink-soft);font-size:.85rem;font-weight:500;padding:6px 14px;border-radius:4px;position:relative;transition:color .2s;}
@@ -363,6 +368,7 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 <div class="progress-bar" id="progressBar"></div>
 
 <nav id="navbar">
+  <div class="nav-inner">
   <a href="#home" class="nav-logo">Kanishka Arde</a>
   <div class="nav-center">
     <a href="#home" class="nav-link active">Home</a>
@@ -373,19 +379,23 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
     <a href="#certifications" class="nav-link">Certifications</a>
     <a href="#contact" class="nav-link">Contact</a>
   </div>
+  <div class="nav-right">
   <a href="#contact" class="nav-contact-cta">Get in Touch</a>
+  <span class="nav-divider" aria-hidden="true"></span>
   <div class="nav-icons">
-    <a href="https://github.com/kanishkaaa13" target="_blank" class="nav-icon-link" title="GitHub">
+    <a href="https://github.com/kanishkaaa13" target="_blank" rel="noreferrer" class="nav-icon-link" title="GitHub" aria-label="GitHub">
       <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
     </a>
-    <a href="https://www.linkedin.com/in/kanishka-arde-345b9b287" target="_blank" rel="noreferrer" class="nav-icon-link" title="LinkedIn">
+    <a href="https://linkedin.com/in/kanishka-arde-345b9b287" target="_blank" rel="noreferrer" class="nav-icon-link" title="LinkedIn" aria-label="LinkedIn">
       <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
   </div>
-  <button class="hamburger" id="hamburger" aria-label="Menu">
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
   <div id="nav-underline" aria-hidden="true"></div>
+  </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#home" class="mobile-link">Home</a>
@@ -457,9 +467,8 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
     <!-- TEXT COLUMN -->
     <div class="reveal-right reveal-delay-1">
       <div class="bio-title">My Story</div>
-      <p class="about-body">I'm a final-year Electronics &amp; Telecommunication Engineering student at I2IT, Pune, interested in where AI meets real hardware. My projects range from an exoplanet-detection pipeline built for ISRO's Bharatiya Antariksh Hackathon to MediBot, a hospital delivery robot I'm simulating in Webots with hardware planned for next semester.</p>
+      <p class="about-body" id="about-summary">Engineering student (B.E. E&amp;TC, 2027, CGPA 9.31) who builds and ships generative AI applications end to end: RAG pipelines, LLM integration, FastAPI microservices, evaluation, and CI/CD deployment. Experienced in turning requirements into tested, documented software and in diagnosing retrieval and model-quality issues, with a strong foundation in Python, ML, and data structures.</p>
       <blockquote class="about-quote">"I thrive at the intersection of circuits and code"</blockquote>
-      <p class="about-body">I enjoy building systems that connect intelligent software with the physical world, from detecting exoplanets in TESS light curves to planning a hospital robot's route.</p>
       <div class="currently-building">
         <span class="cb-dot"></span>
         Currently building: MediBot (hardware phase next semester)
@@ -586,26 +595,41 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 })();
 </script>
 <script>
-// Navbar hide-on-scroll / reveal-on-scroll-up and animated underline
+// Keep the fixed navigation state in sync with the current section.
 (function(){
   const nav = document.getElementById('navbar');
   const links = Array.from(document.querySelectorAll('.nav-center .nav-link'));
   const underline = document.getElementById('nav-underline');
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
   if(!nav) return;
 
-  // Hide on scroll down, show on scroll up
-  let lastY = window.scrollY; let ticking = false; let hidden = false;
+  function setMobileMenuOpen(open){
+    if(!hamburger || !mobileMenu) return;
+    mobileMenu.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+    hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if(hamburger && mobileMenu){
+    hamburger.addEventListener('click', ()=>setMobileMenuOpen(!mobileMenu.classList.contains('open')));
+    mobileMenu.querySelectorAll('.mobile-link').forEach(link=>{
+      link.addEventListener('click', ()=>setMobileMenuOpen(false));
+    });
+    document.addEventListener('keydown', event=>{
+      if(event.key === 'Escape') setMobileMenuOpen(false);
+    });
+    window.addEventListener('resize', ()=>{
+      if(window.innerWidth >= 900) setMobileMenuOpen(false);
+    });
+  }
+
   function onScroll(){
     const y = window.scrollY;
-    if(Math.abs(y - lastY) < 6) return; // debounce small moves
-    if(y > lastY && y > 80){ // scrolling down
-      if(!hidden){ nav.style.transform = 'translateY(-100%)'; hidden = true; }
-    } else { // scrolling up
-      if(hidden){ nav.style.transform = 'translateY(0)'; hidden = false; }
-    }
-    lastY = y;
+    nav.classList.toggle('navbar-on-home', y < window.innerHeight - 64);
+    document.body.classList.toggle('on-home-hero', y < window.innerHeight - 64);
   }
-  window.addEventListener('scroll', () => { if(!ticking){ requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; } });
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   // Animated underline position update
   function updateUnderline(activeLink){
@@ -639,7 +663,10 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
       if(en.isIntersecting){
         const id = en.target.id;
         const link = document.querySelector('.nav-center .nav-link[href="#'+id+'"]');
-        if(link) updateUnderline(link);
+        if(link) {
+          links.forEach(item => item.classList.toggle('active', item === link));
+          updateUnderline(link);
+        }
       }
     });
   },{threshold:0.5});
@@ -648,6 +675,20 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
   // Respect reduced motion: hide underline animation
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   if(mq.matches && underline) underline.style.transition = 'none';
+})();
+</script>
+<script>
+(function () {
+  const summary = document.getElementById('about-summary');
+  const ai = "Engineering student (B.E. E&TC, 2027, CGPA 9.31) who builds and ships generative AI applications end to end: RAG pipelines, LLM integration, FastAPI microservices, evaluation, and CI/CD deployment. Experienced in turning requirements into tested, documented software and in diagnosing retrieval and model-quality issues, with a strong foundation in Python, ML, and data structures.";
+  const hardware = "Self-motivated Electronics & Telecommunication engineering student (B.E. 2027, CGPA 9.31) with hands-on hardware experience: schematic and component analysis, sensor and peripheral interfacing, board-level bring-up and debugging, and automated testing. Strong foundation in digital and analog electronics, network theory, signal analysis, RF fundamentals and TCP/IP networking, with Linux and Python scripting skills.";
+  function applyRole(role) {
+    if (summary) summary.textContent = role === 'hardware' ? hardware : ai;
+  }
+  applyRole(localStorage.getItem('portfolio-role') === 'hardware' ? 'hardware' : 'ai');
+  window.addEventListener('portfolio-role-change', function (event) {
+    applyRole(event.detail);
+  });
 })();
 </script>
 <script type="module" src="/src/main.tsx"></script>

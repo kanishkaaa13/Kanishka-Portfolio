@@ -24,7 +24,6 @@ function mount(root: HTMLElement, Component: React.ComponentType) {
 function initSectionMotion() {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
-  const nav = document.getElementById("navbar");
   if (!prefersReduced && !isMobile) {
     const revealItems = Array.from(document.querySelectorAll<HTMLElement>("section:not(#home) > *"));
     revealItems.forEach((element, index) => {
@@ -40,21 +39,6 @@ function initSectionMotion() {
     }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     revealItems.forEach((element) => observer.observe(element));
   }
-  if (!nav || prefersReduced) return;
-  let lastY = window.scrollY;
-  let ticking = false;
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const currentY = window.scrollY;
-      if (currentY < 80) nav.classList.remove("nav-hidden");
-      else if (currentY > lastY + 4) nav.classList.add("nav-hidden");
-      else if (currentY < lastY - 4) nav.classList.remove("nav-hidden");
-      lastY = currentY;
-      ticking = false;
-    });
-  }, { passive: true });
 }
 
 // Initialize Lenis smooth scrolling & GSAP ScrollTrigger integration

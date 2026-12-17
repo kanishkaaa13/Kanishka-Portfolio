@@ -3,19 +3,22 @@ import { Download, Github, Linkedin, MapPin, Mail, Code2 } from "lucide-react";
 import facts from "@/data/facts";
 
 type PortfolioProject = { id: string; title: string; summary: string; status: string; stack: readonly string[] };
-type ExperienceEntry = { role: string; organization?: string; summary?: string };
-const visibleProjects = (facts.projects as readonly PortfolioProject[]).filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
-const experienceEntries = (facts.experience as readonly unknown[]).filter((entry): entry is ExperienceEntry => Boolean(entry && typeof entry === "object" && "role" in entry));
+type ExperienceEntry = { title: string; org: string; dates: string; bullets: readonly string[] };
+const visibleProjects = (facts.projects as readonly PortfolioProject[]).filter((project) => project.summary !== "TODO_CONFIRM");
+const experienceEntries = facts.experience as readonly ExperienceEntry[];
 const tabs = [...(experienceEntries.length ? ["Experience"] : []), "Projects", "Hackathons", "Skills"];
 
 function isTodo(value: unknown): boolean { return value === "TODO_CONFIRM" || value == null || value === ""; }
 
 export default function ResumeSection() {
   const [tab, setTab] = useState(tabs[0] ?? "Projects");
-  const [resumeExists, setResumeExists] = useState(false);
+  const [resumeExists, setResumeExists] = useState({ ai: false, hardware: false });
   useEffect(() => {
     let cancelled = false;
-    fetch("/resume.pdf", { method: "HEAD" }).then((response) => { if (!cancelled) setResumeExists(response.ok); }).catch(() => { if (!cancelled) setResumeExists(false); });
+    Promise.all([
+      fetch(facts.resume.ai, { method: "HEAD" }).then((response) => response.ok).catch(() => false),
+      fetch(facts.resume.hardware, { method: "HEAD" }).then((response) => response.ok).catch(() => false),
+    ]).then(([ai, hardware]) => { if (!cancelled) setResumeExists({ ai, hardware }); });
     return () => { cancelled = true; };
   }, []);
   const skills = useMemo(() => Array.from(new Set(visibleProjects.flatMap((project) => project.stack.filter((skill) => !isTodo(skill))))), []);
@@ -33,13 +36,15 @@ export default function ResumeSection() {
       <div className="resume-main">
         <div className="resume-tabs" role="tablist" aria-label="Resume sections">{tabs.map((item) => <button key={item} type="button" role="tab" aria-selected={tab === item} className={tab === item ? "active" : ""} onClick={() => setTab(item)}>{item}</button>)}</div>
         <div className="resume-tab-content" role="tabpanel">
-          {tab === "Experience" && experienceEntries.length > 0 && <div className="resume-entry-list">{experienceEntries.map((entry, index) => <article key={index} className="resume-entry-card"><strong>{"role" in entry ? entry.role : ""}</strong><span>{"organization" in entry ? entry.organization : ""}</span>{"summary" in entry && <p>{entry.summary}</p>}</article>)}</div>}
-          {tab === "Projects" && <div className="resume-entry-list">{visibleProjects.map((project) => <article key={project.id} className="resume-entry-card"><strong>{project.title}</strong><span>{project.status}</span><p>{project.summary}</p></article>)}</div>}
+          {tab === "Experience" && experienceEntries.length > 0 && <div className="resume-entry-list">{experienceEntries.map((entry, index) => <article key={index} className="resume-entry-card"><strong>{entry.title}</strong><span>{entry.org}</span><small>{entry.dates}</small><ul>{entry.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></article>)}</div>}
+          {tab === "Projects" && <div className="resume-entry-list">{visibleProjects.map((project) => <article key={project.id} className="resume-entry-card"><strong>{project.title}</strong>{project.status !== "TODO_CONFIRM" && <span>{project.status}</span>}<p>{project.summary}</p></article>)}</div>}
           {tab === "Hackathons" && <div className="resume-entry-list">{facts.hackathons.map((hackathon) => <article key={hackathon.name} className="resume-entry-card"><strong>{hackathon.name}</strong><span>{isTodo(hackathon.result) ? hackathon.role || "Participant" : hackathon.result}</span></article>)}</div>}
           {tab === "Skills" && <div className="resume-skills">{skills.map((skill) => <span key={skill}><Code2 size={13}/>{skill}</span>)}</div>}
         </div>
-        <div className="resume-download-row"><button className="resume-download" type="button" disabled={!resumeExists} title={resumeExists ? "Download resume PDF" : "Add client/public/resume.pdf to enable this download"} onClick={() => { window.location.href = "/resume.pdf"; }}><Download size={16}/>Download Resume (PDF)</button></div>
-        {resumeExists && <div className="resume-viewer-wrap"><h3>Resume preview</h3><iframe className="resume-viewer" src="/resume.pdf#view=FitH" title="Resume PDF viewer"/></div>}
+        <div className="resume-download-row">
+          <button className="resume-download" type="button" disabled={!resumeExists.ai} title={resumeExists.ai ? "Download AI / GenAI resume" : "Add Kanishka_Arde_AI_GenAI.pdf to /public to enable this download"} onClick={() => { window.location.href = facts.resume.ai; }}><Download size={16}/>AI / GenAI Resume</button>
+          <button className="resume-download" type="button" disabled={!resumeExists.hardware} title={resumeExists.hardware ? "Download Hardware resume" : "Add Kanishka_Arde_Hardware.pdf to /public to enable this download"} onClick={() => { window.location.href = facts.resume.hardware; }}><Download size={16}/>Hardware Resume</button>
+        </div>
       </div>
     </div>
   </section>;

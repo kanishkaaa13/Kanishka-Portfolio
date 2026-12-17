@@ -6,14 +6,72 @@ import facts from "@/data/facts";
 
 const HeroParticleField = lazy(() => import("./HeroParticleField"));
 
-const featuredProjects = facts.projects.filter((project) => "featured" in project && project.featured);
+const featuredProjects = ["medibot", "exoseekers", "knowledge-assistant"]
+  .map((id) => facts.projects.find((project) => project.id === id && "featured" in project && project.featured))
+  .filter((project) => project !== undefined);
+
+const starDots = Array.from({ length: 120 }, (_, index) => {
+  const random = (seed: number) => {
+    const value = Math.sin((index + 1) * seed) * 10000;
+    return value - Math.floor(value);
+  };
+  const onLeft = index % 2 === 0;
+  return {
+    left: `${onLeft ? random(11) * 20 : 80 + random(13) * 20}%`,
+    top: `${random(17) * 100}%`,
+    width: `${1 + Math.round(random(19))}px`,
+    height: `${1 + Math.round(random(23))}px`,
+    animationDelay: `${-random(29) * 6}s`,
+    animationDuration: `${3 + random(31) * 3}s`,
+    opacity: 0.2 + random(37) * 0.7,
+  };
+});
+
+const floorCurves = Array.from({ length: 17 }, (_, index) => {
+  const endX = -180 + index * 85;
+  const controlX = 500 + (endX - 500) * 0.42;
+  return `M 500 0 C 500 110 ${controlX} 285 ${endX} 450`;
+});
+
+function FeaturedThumbnail({ projectId }: { projectId: string }) {
+  const gradientId = `thumb-gradient-${projectId}`;
+  return <svg className="featured-project-art" viewBox="0 0 157 80" role="img" aria-label={`${projectId} project illustration`} preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#18284e"/><stop offset="1" stopColor="#07101e"/></linearGradient>
+      <linearGradient id={`${gradientId}-line`}><stop stopColor="#5872f2"/><stop offset="1" stopColor="#45d0e7"/></linearGradient>
+    </defs>
+    <rect width="157" height="80" fill={`url(#${gradientId})`} />
+    {[16, 36, 56, 76, 96, 116, 136].map((x) => <path key={`x${x}`} d={`M${x} 0V80`} stroke="#a9c4ff" strokeOpacity=".1" />)}
+    {[16, 36, 56, 76].map((y) => <path key={`y${y}`} d={`M0 ${y}H157`} stroke="#a9c4ff" strokeOpacity=".1" />)}
+    {projectId === "medibot" && <>
+      <path d="M15 61L39 49L57 53L77 30L101 38L137 19" fill="none" stroke={`url(#${gradientId}-line)`} strokeWidth="2" strokeDasharray="3 3" />
+      <circle cx="15" cy="61" r="3" fill="#58d5e8"/><circle cx="137" cy="19" r="3" fill="#58d5e8"/>
+      <rect x="68" y="35" width="18" height="14" rx="3" fill="#6c83e9" stroke="#a9c4ff" strokeOpacity=".75"/>
+      <path d="M73 35v-5h8v5M72 50l-3 5m15-5 3 5" fill="none" stroke="#a9c4ff" strokeWidth="1.5"/>
+      <circle cx="74" cy="41" r="1" fill="#eaf4ff"/><circle cx="80" cy="41" r="1" fill="#eaf4ff"/>
+    </>}
+    {projectId === "exoseekers" && <>
+      <path d="M8 29C27 26 39 29 51 30C60 31 63 33 67 55C70 66 74 66 78 54C83 34 88 30 101 29C118 27 131 29 149 26" fill="none" stroke={`url(#${gradientId}-line)`} strokeWidth="2.2"/>
+      <path d="M8 29C27 26 39 29 51 30C60 31 63 33 67 55C70 66 74 66 78 54C83 34 88 30 101 29C118 27 131 29 149 26V72H8Z" fill="#4565e8" fillOpacity=".12"/>
+      <circle cx="72" cy="64" r="2" fill="#65d9e8"/>
+    </>}
+    {projectId === "knowledge-assistant" && <>
+      <path d="M46 26L84 40M46 54L84 40M46 40L84 40" stroke="#6b91e8" strokeOpacity=".75" strokeWidth="1.2"/>
+      <path d="M20 20h18l8 8v29H20z" fill="#172b4c" stroke="#70b8dd" strokeWidth="1.3"/><path d="M38 20v9h8M25 36h15M25 41h13M25 46h11" stroke="#9cc8ed" strokeOpacity=".8"/>
+      <circle cx="34" cy="40" r="18" fill="none" stroke="#6b91e8" strokeOpacity=".25"/>
+      <ellipse cx="112" cy="32" rx="19" ry="7" fill="#20375e" stroke="#52c5df" strokeWidth="1.2"/>
+      <path d="M93 32v19c0 4 9 7 19 7s19-3 19-7V32M93 41c0 4 9 7 19 7s19-3 19-7" fill="#122746" stroke="#52c5df" strokeWidth="1.2"/>
+      <circle cx="84" cy="40" r="3" fill="#5ed5e4"/>
+    </>}
+  </svg>;
+}
 
 export default function HeroSection() {
   const [activeProject, setActiveProject] = useState(0);
   const [paused, setPaused] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(() => setSceneReady(true), 900);
     return () => window.clearTimeout(timer);
   }, []);
@@ -22,15 +80,33 @@ export default function HeroSection() {
     const timer = window.setInterval(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
     return () => window.clearInterval(timer);
   }, [paused]);
-  const step = (direction: number) => setActiveProject((value) => (value + direction + featuredProjects.length) % featuredProjects.length);
   const project = featuredProjects[activeProject];
   if (!project) return null;
   const openProject = () => window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: `project-${project.id}` } }));
 
   return <div className="hero-shell">
-    <div className="hero-backdrop" />
+    <div className="hero-backdrop" aria-hidden="true">
+      <div className="hero-floor-grid">
+        <div className="hero-floor-grid-lines" />
+        <svg className="hero-floor-grid-curves" viewBox="0 0 1000 450" preserveAspectRatio="none">
+          {floorCurves.map((path, index) => <path key={index} d={path} />)}
+        </svg>
+      </div>
+      <svg className="hero-orbits" viewBox="0 0 1000 756" preserveAspectRatio="none">
+        <g className="hero-orbit-rotation">
+          <ellipse cx="520" cy="378" rx="355" ry="125" transform="rotate(-8 520 378)" />
+          <ellipse className="hero-orbit-inner" cx="520" cy="378" rx="276" ry="92" transform="rotate(-8 520 378)" />
+          <circle className="hero-orbit-satellite" cx="870" cy="378" r="2" />
+        </g>
+      </svg>
+    </div>
+    <div className="hero-stars" aria-hidden="true">
+      {starDots.map((style, index) => <i key={index} style={style} />)}
+      <i className="hero-star-large hero-star-one" />
+      <i className="hero-star-large hero-star-two" />
+      <i className="hero-star-large hero-star-three" />
+    </div>
     {sceneReady ? <Suspense fallback={<div className="hero-particle-static" aria-hidden="true" />}><HeroParticleField /></Suspense> : <div className="hero-particle-static" aria-hidden="true" />}
-    <div className="hero-stars" aria-hidden="true">{Array.from({ length: 80 }, (_, i) => <i key={i} style={{ left: `${(i * 37.7) % 100}%`, top: `${(i * 61.3) % 100}%`, animationDelay: `${(i % 9) * -0.55}s`, opacity: 0.2 + (i % 5) * 0.1 }} />)}</div>
     <div className="hero-stage">
       <div className="hero-front">
         <div className="hero-front-scrim" aria-hidden="true" />
@@ -40,23 +116,16 @@ export default function HeroSection() {
         </motion.div>
       </div>
     </div>
-    <motion.div className="hero-carousel" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.54 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="hero-carousel-controls">
-        <div className="hero-carousel-label">Featured Project</div>
-        <div className="hero-carousel-arrows"><button type="button" aria-label="Previous project" onClick={() => step(-1)}>←</button><button type="button" aria-label="Next project" onClick={() => step(1)}>→</button></div>
-      </div>
-      <motion.div key={project.id} className="hero-carousel-title" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-        <div className="featured-project-copy"><strong>{project.title}</strong><div className="featured-project-tags">{("featuredTags" in project ? project.featuredTags : project.stack.slice(0, 3)).map((tag) => <span key={tag}>{tag}</span>)}</div></div>
-        <button type="button" className="featured-project-link" onClick={openProject}>
-          <svg className="featured-project-art" viewBox="0 0 150 90" aria-hidden="true">
-            <defs><linearGradient id="art-bg" x2="1" y2="1"><stop stopColor="#18254b"/><stop offset="1" stopColor="#070d19"/></linearGradient><linearGradient id="art-line"><stop stopColor="#6a4fd6"/><stop offset="1" stopColor="#6fe0ff"/></linearGradient></defs>
-            <rect width="150" height="90" rx="10" fill="url(#art-bg)" />
-            {[20, 42, 64, 86, 108, 130].map((x) => <path key={x} d={`M${x} 0V90`} stroke="#9bbaff" strokeOpacity=".1" />)}{[18, 38, 58, 78].map((y) => <path key={y} d={`M0 ${y}H150`} stroke="#9bbaff" strokeOpacity=".1" />)}
-            {project.id === "medibot" ? <><path d="M24 66L50 55 70 61 88 30 122 26" fill="none" stroke="url(#art-line)" strokeWidth="3"/><circle cx="24" cy="66" r="5" fill="#6fe0ff"/><circle cx="122" cy="26" r="5" fill="#6fe0ff"/><rect x="65" y="42" width="15" height="13" rx="3" fill="#7a91ff"/><path d="M69 42v-5h7v5" stroke="#7a91ff" fill="none"/></> : <><path d="M8 25C28 25 35 26 47 28S60 55 75 58 94 41 107 39 126 38 142 37" fill="none" stroke="url(#art-line)" strokeWidth="3"/><path d="M8 25C28 25 35 26 47 28S60 55 75 58 94 41 107 39 126 38 142 37V80H8Z" fill="#4f6df5" fillOpacity=".12"/></>}
-          </svg><span className="featured-project-caption">View Project Case Study <span aria-hidden="true">→</span></span>
-        </button>
+    <motion.div className="hero-carousel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.54 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-live="polite">
+      <motion.div key={project.id} className="featured-project-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+        <span className="hero-carousel-label">FEATURED PROJECT</span>
+        <strong>{project.id === "exoseekers" && "fullTitle" in project ? project.fullTitle : project.title}</strong>
+        <div className="featured-project-tags">{("featuredTags" in project && project.featuredTags ? project.featuredTags : project.stack.slice(0, 3)).map((tag) => <span key={tag}>{tag}</span>)}</div>
       </motion.div>
+      <button type="button" className="featured-project-link" onClick={openProject} aria-label={`View ${project.title} project case study`}>
+        <FeaturedThumbnail projectId={project.id} />
+        <span className="featured-project-caption">View Project Case Study →</span>
+      </button>
     </motion.div>
-    <div className="hero-sparkle" aria-hidden="true">✦</div>
   </div>;
 }

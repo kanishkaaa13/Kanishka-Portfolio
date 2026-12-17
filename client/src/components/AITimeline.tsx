@@ -2,17 +2,12 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import facts from "@/data/facts";
 
-const NODES = [
-  { label: "Started engineering", description: "B.E. Electronics & Telecommunication Engineering at I2IT, Pune.", detail: "Education", match: "I2IT" },
-  { label: "Python", description: "A core language across the project work listed here.", detail: "Python", match: "Python" },
-  { label: "Machine learning", description: "ML work includes the ExoSeekers detection pipeline.", detail: "ExoSeekers", match: "Exoplanet" },
-  { label: "Deep learning", description: "ExoSeekers uses a 1D CNN with an XGBoost ensemble.", detail: "ExoSeekers", match: "1D CNN" },
-  { label: "ISRO BAH", description: "ExoSeekers was built for ISRO Bharatiya Antariksh Hackathon 2026.", detail: "ISRO Bharatiya Antariksh Hackathon 2026", match: "ISRO" },
-  { label: "ExoSeekers", description: "The pipeline surfaces 63 prime targets from one TESS sector.", detail: "ExoSeekers", match: "Exoplanet" },
-  { label: "RAG / LangChain", description: "The AI Knowledge Assistant supports document Q&A and semantic search.", detail: "AI Knowledge Assistant", match: "LangChain" },
-  { label: "FastAPI", description: "Used in the KrushiRakshak AI project.", detail: "KrushiRakshak AI", match: "FastAPI" },
-  { label: "Today · MediBot", description: "Building the Webots simulation; hardware is planned for next semester.", detail: "MediBot", match: "Webots" },
-];
+const NODES = facts.journey.map((item) => ({
+  label: item.year === "Today" ? "Today" : item.year,
+  description: item.text,
+  detail: item.text,
+  match: item.text,
+}));
 
 export default function AITimeline() {
   const [selected, setSelected] = useState<number | null>(null);

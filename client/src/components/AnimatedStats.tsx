@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import facts from "@/data/facts";
 
-const primeTargets = Number(facts.projects.find((project) => project.id === "exoseekers")?.result?.match(/\d+/)?.[0] ?? 0);
 const STATS = [
   { target: facts.projects.length, label: "Projects" },
   { target: facts.hackathons.length, label: "Hackathons" },
-  { target: primeTargets, label: "Prime targets (ExoSeekers)" },
+  { target: facts.certifications.length, label: "Certifications" },
+  { target: facts.experience.length, label: "Internship" },
 ];
 
 function useCountUp(target: number, start: boolean) {

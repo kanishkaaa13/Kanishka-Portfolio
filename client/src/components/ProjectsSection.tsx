@@ -4,7 +4,7 @@ import { Code2, ExternalLink, Github, X } from "lucide-react";
 import facts from "@/data/facts";
 
 type Project = { id: string; title: string; summary: string; status: string; category: readonly string[]; stack: readonly string[]; result?: string; statusNote?: string; problem?: string; approach?: string; architectureFlow?: readonly string[]; github?: string };
-const projects = (facts.projects as readonly Project[]).filter((project) => project.summary !== "TODO_CONFIRM" && project.status !== "TODO_CONFIRM");
+const projects = (facts.projects as readonly Project[]).filter((project) => project.summary !== "TODO_CONFIRM");
 const categoryOrder = ["AI-ML", "Robotics-IoT", "Web", "Hackathon"];
 const filters = ["All", ...categoryOrder.filter((category) => projects.some((project) => project.category.includes(category as (typeof project.category)[number])))];
 
@@ -63,7 +63,7 @@ function CaseStudyModal({ project, onClose }: { project: Project; onClose: () =>
   return <motion.div className="case-modal-scrim" role="presentation" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
     <motion.div ref={dialogRef} className="case-modal" role="dialog" aria-modal="true" aria-labelledby={`case-title-${project.id}`} initial={{ opacity: 0, y: 18, scale: .99 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12 }}>
       <button ref={closeRef} className="case-modal-close" type="button" onClick={onClose} aria-label="Close case study"><X size={19}/></button>
-      <div className="case-modal-header"><span className="case-modal-eyebrow">Case study · {project.status}</span><h2 id={`case-title-${project.id}`}>{project.title}</h2></div>
+      <div className="case-modal-header">{project.status !== "TODO_CONFIRM" && <span className="case-modal-eyebrow">Case study · {project.status}</span>}<h2 id={`case-title-${project.id}`}>{project.title}</h2></div>
       <div className="case-placeholder" role="img" aria-label="Screenshot coming soon"><span>Screenshot coming soon</span><small>Replace this frame with a project screenshot</small></div>
       <section className="case-section"><h3>Overview</h3><p>{project.summary}</p></section>
       {project.problem && <section className="case-section"><h3>Problem</h3><p>{project.problem}</p></section>}
@@ -108,7 +108,7 @@ export default function ProjectsSection() {
           const github = isRealUrl(project.github) ? project.github : null;
           const result = project.result && project.result !== "TODO_CONFIRM" ? project.result : null;
           return <motion.article key={project.id} layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: .97 }} transition={{ duration: .28 }} className="project-data-card" onMouseMove={(event) => tilt(project.id, event)} onMouseLeave={() => resetTilt(project.id)} style={{ rotateX: tilts[project.id]?.x ?? 0, rotateY: tilts[project.id]?.y ?? 0, transformPerspective: 900 }}>
-            <div className="project-data-top"><span className="project-index">{String(index + 1).padStart(2, "0")}</span><span className={`project-status ${statusTone(project.status)}`}>{project.status}</span></div>
+            <div className="project-data-top"><span className="project-index">{String(index + 1).padStart(2, "0")}</span>{project.status !== "TODO_CONFIRM" && <span className={`project-status ${statusTone(project.status)}`}>{project.status}</span>}</div>
             <h3>{project.title}</h3><p className="project-data-summary">{project.summary}</p>
             {result && <p className="project-result">{result}</p>}
             <div className="project-data-stack">{project.stack.filter((tech) => tech !== "TODO_CONFIRM").map((tech) => <span key={tech}><Code2 size={12}/>{tech}</span>)}</div>
