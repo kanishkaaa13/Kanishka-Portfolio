@@ -10,17 +10,19 @@ const titleLetters = Array.from("KANISHKA ARDE");
 export default function HeroText() {
   return <motion.div className="hero-content" variants={{ hidden: {}, show: {} }}>
     <motion.div className="hero-eyebrow" variants={reveal(0)}>{facts.profile.heroEyebrow}</motion.div>
-    <motion.div className="hero-title-wrap" variants={reveal(0.09)}>
+    <motion.div className="hero-title-wrap" variants={{ hidden: {}, show: {} }}>
       <h1 className="hero-name" aria-label="KANISHKA ARDE">
-        {titleLetters.map((letter, index) => <motion.span
-          key={`${letter}-${index}`}
-          className="hero-name-letter"
-          aria-hidden="true"
-          variants={{
-            hidden: { opacity: 0, y: 18 },
-            show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut", delay: 0.09 + index * 0.035 } },
-          }}
-        >{letter === " " ? "\u00a0" : letter}</motion.span>)}
+        {titleLetters.map((letter, index) => letter === " "
+          ? <span key={`space-${index}`} aria-hidden="true"> </span>
+          : <motion.span
+            key={`${letter}-${index}`}
+            className="hero-name-letter"
+            aria-hidden="true"
+            variants={{
+              hidden: { opacity: 0, y: 18 },
+              show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: "easeOut", delay: 0.09 + index * 0.035 } },
+            }}
+          >{letter}</motion.span>)}
       </h1>
     </motion.div>
     <motion.div className="hero-subtitle-rotator" variants={reveal(0.18)}>{facts.profile.heroSubtitle}</motion.div>

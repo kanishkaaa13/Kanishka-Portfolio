@@ -1,10 +1,11 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const vertexShader = `
 uniform float uTime;
 uniform float uPixelRatio;
+uniform vec2 uMouse;
 attribute float aRand;
 varying float vH;
 varying float vAlpha;
@@ -17,6 +18,8 @@ void main() {
   h += 0.55 * sin(p.x * 1.3 - t * 0.5 + p.z * 0.8);
   h += 0.25 * sin(p.x * 2.7 + p.z * 2.1 + t * 0.9);
   h += 0.45 * exp(-0.3 * p.x * p.x - 0.5 * p.z * p.z);
+  float mouseDistance = distance(p.xz, uMouse);
+  h += 0.24 * sin(mouseDistance * 7.0 - t * 3.2) * exp(-0.5 * mouseDistance * mouseDistance);
 
   float edge = (1.0 - smoothstep(3.5, 6.0, abs(p.x)))
     * (1.0 - smoothstep(1.6, 3.6, abs(p.z)));
@@ -56,6 +59,9 @@ void main() {
 
 function Wave({ mobile }: { mobile: boolean }) {
   const { camera, gl } = useThree();
+  const pointsRef = useRef<THREE.Points>(null);
+  const pointer = useRef({ x: 0, y: 0, mouse: new THREE.Vector2(1000, 1000) });
+  const raycaster = useMemo(() => new THREE.Raycaster(), []);
   const data = useMemo(() => {
     const columns = mobile ? 60 : 180;
     const rows = mobile ? 75 : 110;
@@ -85,6 +91,7 @@ function Wave({ mobile }: { mobile: boolean }) {
     uniforms: {
       uTime: { value: 0 },
       uPixelRatio: { value: 1 },
+      uMouse: { value: new THREE.Vector2(1000, 1000) },
     },
     vertexShader,
     fragmentShader,
@@ -96,18 +103,55 @@ function Wave({ mobile }: { mobile: boolean }) {
   useEffect(() => {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    const canvas = gl.domElement;
+    const mousePlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const onPointerMove = (event: PointerEvent) => {
+      const bounds = canvas.getBoundingClientRect();
+      const inside = event.clientX >= bounds.left && event.clientX <= bounds.right
+        && event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+      if (!inside) {
+        pointer.current.x = 0;
+        pointer.current.y = 0;
+        pointer.current.mouse.set(1000, 1000);
+        return;
+      }
+
+      const ndc = new THREE.Vector2(
+        ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+        -((event.clientY - bounds.top) / bounds.height) * 2 + 1,
+      );
+      pointer.current.x = ndc.x;
+      pointer.current.y = ndc.y;
+      raycaster.setFromCamera(ndc, camera);
+      const point = raycaster.ray.intersectPlane(mousePlane, new THREE.Vector3());
+      const object = pointsRef.current;
+      if (point && object) {
+        object.updateWorldMatrix(true, false);
+        object.worldToLocal(point);
+        pointer.current.mouse.set(point.x, point.z);
+      }
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     return () => {
+      window.removeEventListener("pointermove", onPointerMove);
       geometry.dispose();
       material.dispose();
     };
-  }, [camera, geometry, material]);
+  }, [camera, geometry, gl, material, raycaster]);
 
-  useFrame(({ clock }) => {
+  useFrame(({ clock }, delta) => {
     material.uniforms.uTime.value = clock.elapsedTime;
     material.uniforms.uPixelRatio.value = Math.min(gl.getPixelRatio(), 2);
+    (material.uniforms.uMouse.value as THREE.Vector2).copy(pointer.current.mouse);
+    const points = pointsRef.current;
+    if (points) {
+      points.rotation.x = THREE.MathUtils.damp(points.rotation.x, -0.15 + pointer.current.y * 0.1, 5, delta);
+      points.rotation.y = THREE.MathUtils.damp(points.rotation.y, pointer.current.x * 0.1, 5, delta);
+    }
   });
 
   return <points
+    ref={pointsRef}
     geometry={geometry}
     material={material}
     rotation={[-0.15, 0, 0.18]}

@@ -53,7 +53,7 @@ body.custom-cursor-active{cursor:none;}
   .hamburger{display:flex;cursor:pointer;}
 }
 .nav-underline{position:absolute;bottom:8px;left:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));border-radius:3px;transform:translateX(0);transition:left 250ms cubic-bezier(.16,1,.3,1),width 250ms cubic-bezier(.16,1,.3,1),opacity 250ms;pointer-events:none;z-index:9999;opacity:0;}
-.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
 .reveal.visible{opacity:1;transform:translateY(0);}
 .reveal-delay-1{transition-delay:.06s;}
 .reveal-delay-2{transition-delay:.12s;}
@@ -61,13 +61,13 @@ body.custom-cursor-active{cursor:none;}
 .reveal-delay-4{transition-delay:.24s;}
 .reveal-delay-5{transition-delay:.30s;}
 .reveal-delay-6{transition-delay:.36s;}
-.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal-left{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
 .reveal-left.visible{opacity:1;transform:translateX(0);}
-.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
+.reveal-right{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);}
 .reveal-right.visible{opacity:1;transform:translateX(0);}
-.reveal-scale{opacity:0;transform:scale(0.92) translateY(20px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
+.reveal-scale{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);}
 .reveal-scale.visible{opacity:1;transform:scale(1) translateY(0);}
-section{min-height:100vh;position:relative;overflow:hidden;}
+section{position:relative;overflow:hidden;}
 @media (max-width: 900px) {
   .reveal{transform:translateY(18px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);}
   .reveal-left, .reveal-right{transform:translateX(18px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);}
@@ -365,7 +365,7 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
 </style>
 </head>
 <body>
-<div class="progress-bar" id="progressBar"></div>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
 <nav id="navbar">
   <div class="nav-inner">
@@ -600,6 +600,7 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
   const nav = document.getElementById('navbar');
   const links = Array.from(document.querySelectorAll('.nav-center .nav-link'));
   const underline = document.getElementById('nav-underline');
+  const progressBar = document.getElementById('progressBar');
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   if(!nav) return;
@@ -624,18 +625,38 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
   }
 
   function onScroll(){
-    const y = window.scrollY;
-    nav.classList.toggle('navbar-on-home', y < window.innerHeight - 64);
-    document.body.classList.toggle('on-home-hero', y < window.innerHeight - 64);
+    if(scrollFrame) return;
+    scrollFrame = requestAnimationFrame(()=>{
+      scrollFrame = 0;
+      const y = window.scrollY;
+      nav.classList.toggle('navbar-on-home', y < window.innerHeight - 64);
+      nav.classList.toggle('navbar-scrolled', y > 32);
+      document.body.classList.toggle('on-home-hero', y < window.innerHeight - 64);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if(progressBar) progressBar.style.transform = 'scaleX(' + Math.min(1, y / maxScroll) + ')';
+      const activeLine = Math.max(100, window.innerHeight * 0.3);
+      let activeLink = null;
+      document.querySelectorAll('section[id]').forEach(section=>{
+        if(section.getBoundingClientRect().top > activeLine) return;
+        const link = links.find(item=>item.getAttribute('href') === '#'+section.id);
+        if(link) activeLink = link;
+      });
+      if(activeLink && !activeLink.classList.contains('active')){
+        links.forEach(item=>item.classList.toggle('active', item === activeLink));
+        updateUnderline(activeLink);
+      }
+    });
   }
+  let scrollFrame = 0;
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
 
   // Animated underline position update
   function updateUnderline(activeLink){
     if(!underline || !activeLink) return;
     const rect = activeLink.getBoundingClientRect();
-    const navRect = nav.getBoundingClientRect();
+    const navRect = (nav.querySelector('.nav-inner') || nav).getBoundingClientRect();
     const left = rect.left - navRect.left + 6; // small inset
     const width = Math.max(32, rect.width - 12);
     underline.style.left = left + 'px';
@@ -656,21 +677,6 @@ footer{background:linear-gradient(135deg,#0d0c0a 0%,#1a1814 60%,#12100e 100%);pa
       updateUnderline(link);
     });
   });
-
-  // Also update underline when sections scroll into view (existing scroll handler toggles .active)
-  const sectionObserver = new IntersectionObserver(entries=>{
-    entries.forEach(en=>{
-      if(en.isIntersecting){
-        const id = en.target.id;
-        const link = document.querySelector('.nav-center .nav-link[href="#'+id+'"]');
-        if(link) {
-          links.forEach(item => item.classList.toggle('active', item === link));
-          updateUnderline(link);
-        }
-      }
-    });
-  },{threshold:0.5});
-  document.querySelectorAll('section').forEach(s=>sectionObserver.observe(s));
 
   // Respect reduced motion: hide underline animation
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');

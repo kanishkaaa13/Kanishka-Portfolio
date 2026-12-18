@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import HeroText from "./HeroText";
 import HeroButtons from "./HeroButtons";
 import facts from "@/data/facts";
@@ -67,24 +67,91 @@ function FeaturedThumbnail({ projectId }: { projectId: string }) {
 }
 
 export default function HeroSection() {
+  const heroRef = useRef<HTMLDivElement>(null);
   const [activeProject, setActiveProject] = useState(0);
   const [paused, setPaused] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const [motionActive, setMotionActive] = useState(false);
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(() => setSceneReady(true), 900);
     return () => window.clearTimeout(timer);
   }, []);
+
   useEffect(() => {
-    if (paused || featuredProjects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 768px), (pointer: coarse)").matches) return;
-    const timer = window.setInterval(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
-    return () => window.clearInterval(timer);
-  }, [paused]);
+    const hero = heroRef.current;
+    if (!hero) return;
+    let inView = false;
+    const updateMotionState = () => {
+      const active = inView && !document.hidden;
+      hero.classList.toggle("hero-motion-paused", !active);
+      setMotionActive(active);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateMotionState();
+    });
+    observer.observe(hero);
+    document.addEventListener("visibilitychange", updateMotionState);
+    updateMotionState();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateMotionState);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const hero = heroRef.current;
+    if (!hero) return;
+    let frame = 0;
+    const updateParallax = () => {
+      frame = 0;
+      const bounds = hero.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -bounds.top / Math.max(bounds.height, 1)));
+      const wave = hero.querySelector<HTMLElement>(".hero-particle-field, .hero-particle-static");
+      const text = hero.querySelector<HTMLElement>(".hero-stage");
+      if (wave) wave.style.transform = `translate3d(0, ${progress * 18}px, 0)`;
+      if (text) {
+        text.style.transform = `translate3d(0, ${progress * -22}px, 0)`;
+        text.style.opacity = String(1 - progress * 0.35);
+      }
+    };
+    const requestParallax = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateParallax);
+    };
+    window.addEventListener("scroll", requestParallax, { passive: true });
+    window.addEventListener("resize", requestParallax, { passive: true });
+    requestParallax();
+    return () => {
+      window.removeEventListener("scroll", requestParallax);
+      window.removeEventListener("resize", requestParallax);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [sceneReady]);
+
+  useEffect(() => {
+    if (paused || !motionActive || featuredProjects.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => setActiveProject((value) => (value + 1) % featuredProjects.length), 7000);
+    return () => window.clearTimeout(timer);
+  }, [activeProject, motionActive, paused]);
+
   const project = featuredProjects[activeProject];
   if (!project) return null;
   const openProject = () => window.dispatchEvent(new CustomEvent("project-detail-open", { detail: { id: `project-${project.id}` } }));
+  const changeProject = (direction: number) => {
+    setActiveProject((current) => (current + direction + featuredProjects.length) % featuredProjects.length);
+  };
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const bounds = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty("--cursor-x", `${event.clientX - bounds.left}px`);
+    event.currentTarget.style.setProperty("--cursor-y", `${event.clientY - bounds.top}px`);
+    event.currentTarget.classList.add("has-cursor-glow");
+  };
 
-  return <div className="hero-shell">
+  return <div ref={heroRef} className="hero-shell" onPointerMove={handlePointerMove} onPointerLeave={(event) => event.currentTarget.classList.remove("has-cursor-glow")}>
     <div className="hero-backdrop" aria-hidden="true">
       <div className="hero-floor-grid">
         <div className="hero-floor-grid-lines" />
@@ -105,27 +172,64 @@ export default function HeroSection() {
       <i className="hero-star-large hero-star-one" />
       <i className="hero-star-large hero-star-two" />
       <i className="hero-star-large hero-star-three" />
+      <i className="hero-shooting-star" />
     </div>
     {sceneReady ? <Suspense fallback={<div className="hero-particle-static" aria-hidden="true" />}><HeroParticleField /></Suspense> : <div className="hero-particle-static" aria-hidden="true" />}
+    <div className="hero-cursor-glow" aria-hidden="true" />
     <div className="hero-stage">
       <div className="hero-front">
         <div className="hero-front-scrim" aria-hidden="true" />
-        <motion.div className="hero-front-content" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.09 } } }}>
+        <motion.div className="hero-front-content" initial="hidden" animate="show" variants={{ hidden: {}, show: {} }}>
           <HeroText />
           <HeroButtons />
         </motion.div>
       </div>
     </div>
-    <motion.div className="hero-carousel" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.54 }} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} aria-live="polite">
-      <motion.div key={project.id} className="featured-project-copy" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
-        <span className="hero-carousel-label">FEATURED PROJECT</span>
-        <strong>{project.id === "exoseekers" && "fullTitle" in project ? project.fullTitle : project.title}</strong>
-        <div className="featured-project-tags">{("featuredTags" in project && project.featuredTags ? project.featuredTags : project.stack.slice(0, 3)).map((tag) => <span key={tag}>{tag}</span>)}</div>
-      </motion.div>
-      <button type="button" className="featured-project-link" onClick={openProject} aria-label={`View ${project.title} project case study`}>
-        <FeaturedThumbnail projectId={project.id} />
-        <span className="featured-project-caption">View Project Case Study →</span>
-      </button>
+    <motion.div
+      className={`hero-carousel${paused ? " is-paused" : ""}`}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, ease: "easeOut", delay: 0.72 }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-live="polite"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={project.id} className="featured-project-copy"
+          initial={{ opacity: 0, x: -8 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 8 }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
+        >
+          <span className="hero-carousel-label">FEATURED PROJECT</span>
+          <strong>{project.id === "exoseekers" && "fullTitle" in project ? project.fullTitle : project.title}</strong>
+          <div className="featured-project-tags">{("featuredTags" in project && project.featuredTags ? project.featuredTags : project.stack.slice(0, 3)).map((tag) => <span key={tag}>{tag}</span>)}</div>
+        </motion.div>
+      </AnimatePresence>
+      <div className="featured-project-controls" role="group" aria-label="Featured project navigation">
+        <button type="button" aria-label="Previous featured project" onClick={() => changeProject(-1)}>←</button>
+        <button type="button" aria-label="Next featured project" onClick={() => changeProject(1)}>→</button>
+      </div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.button
+          key={project.id}
+          type="button"
+          className="featured-project-link"
+          onClick={openProject}
+          aria-label={`View ${project.title} project case study`}
+          initial={{ opacity: 0, x: 8 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -8 }}
+          whileHover={window.matchMedia("(prefers-reduced-motion: reduce)").matches ? undefined : { scale: 1.04 }}
+          transition={{ duration: 0.32, ease: "easeOut" }}
+        >
+          <FeaturedThumbnail projectId={project.id} />
+          <span className="featured-project-caption"><span>View Project Case Study</span><span className="featured-caption-arrow" aria-hidden="true">→</span></span>
+        </motion.button>
+      </AnimatePresence>
+      <div className="featured-progress" aria-hidden="true">
+        <span key={`${activeProject}-${paused ? "paused" : "running"}`} />
+      </div>
     </motion.div>
   </div>;
 }
